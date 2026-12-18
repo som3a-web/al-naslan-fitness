@@ -84,6 +84,7 @@ export function NfcAriaPreview() {
             script.dataset.gestureaiPresentation = "customer";
             script.dataset.gestureaiFloatingAvatar = "1";
             script.dataset.gestureaiArabic = "1";
+            script.dataset.gestureaiLocalControlsOnly = "1";
           }
           script.addEventListener("load", () => resolve(), { once: true });
           script.addEventListener("error", () => reject(Error("Aria assets unavailable")), { once: true });
