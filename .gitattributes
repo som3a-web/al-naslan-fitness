@@ -1,0 +1,3 @@
+# Preserve the exact reviewed runtime bytes and integrity hashes on every OS.
+public/gestureai/** -text
+public/speech/** -text

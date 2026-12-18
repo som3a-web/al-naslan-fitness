@@ -1,0 +1,91 @@
+{
+  "../../node_modules/.pnpm/@mediapipe+tasks-vision@1.2_43a2cb08ea5e458420a7cf0533c6dd94/node_modules/@mediapipe/tasks-vision/vision_bundle.mjs": {
+    "file": "chunks/vision_bundle-Dn-LL_qS.js",
+    "name": "vision_bundle",
+    "src": "../../node_modules/.pnpm/@mediapipe+tasks-vision@1.2_43a2cb08ea5e458420a7cf0533c6dd94/node_modules/@mediapipe/tasks-vision/vision_bundle.mjs",
+    "isDynamicEntry": true
+  },
+  "../ui/src/aria/avatar-renderer.ts": {
+    "file": "chunks/avatar-renderer-Dfs07taD.js",
+    "name": "avatar-renderer",
+    "src": "../ui/src/aria/avatar-renderer.ts",
+    "isDynamicEntry": true,
+    "imports": [
+      "_dom-Bw_i_-iY.js"
+    ]
+  },
+  "../ui/src/aria/brand/handsaside-wordmark-dark.webp": {
+    "file": "assets/handsaside-wordmark-dark-D8J9BHWU.webp",
+    "src": "../ui/src/aria/brand/handsaside-wordmark-dark.webp"
+  },
+  "_dom-Bw_i_-iY.js": {
+    "file": "chunks/dom-Bw_i_-iY.js",
+    "name": "dom"
+  },
+  "_widget-Dg818jEH.js": {
+    "file": "chunks/widget-Dg818jEH.js",
+    "name": "widget",
+    "imports": [
+      "_dom-Bw_i_-iY.js"
+    ],
+    "dynamicImports": [
+      "../../node_modules/.pnpm/@mediapipe+tasks-vision@1.2_43a2cb08ea5e458420a7cf0533c6dd94/node_modules/@mediapipe/tasks-vision/vision_bundle.mjs"
+    ],
+    "assets": [
+      "assets/handsaside-wordmark-dark-D8J9BHWU.webp"
+    ]
+  },
+  "src/aria-widget.tsx": {
+    "file": "widget-aria-ui.js",
+    "name": "widget-aria-ui",
+    "src": "src/aria-widget.tsx",
+    "isEntry": true,
+    "imports": [
+      "_widget-Dg818jEH.js",
+      "_dom-Bw_i_-iY.js",
+      "src/voice-widget.tsx",
+      "src/voice-widget.tsx"
+    ],
+    "dynamicImports": [
+      "../ui/src/aria/avatar-renderer.ts"
+    ]
+  },
+  "src/site-sdk.ts": {
+    "file": "widget-site.js",
+    "name": "widget-site",
+    "src": "src/site-sdk.ts",
+    "isEntry": true,
+    "imports": [
+      "_dom-Bw_i_-iY.js"
+    ]
+  },
+  "src/voice-widget.tsx": {
+    "file": "widget-voice-ui.js",
+    "name": "widget-voice-ui",
+    "src": "src/voice-widget.tsx",
+    "isEntry": true,
+    "imports": [
+      "_widget-Dg818jEH.js",
+      "_dom-Bw_i_-iY.js"
+    ]
+  },
+  "src/widget.tsx": {
+    "file": "widget-ui.js",
+    "name": "widget-ui",
+    "src": "src/widget.tsx",
+    "isEntry": true,
+    "imports": [
+      "_widget-Dg818jEH.js"
+    ]
+  },
+  "style.css": {
+    "file": "widget.css",
+    "src": "style.css"
+  },
+  "src/bootstrap.ts": {
+    "file": "widget.js",
+    "name": "widget",
+    "src": "src/bootstrap.ts",
+    "isEntry": true
+  }
+}

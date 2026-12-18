@@ -1,0 +1,1 @@
+export{t as configurationSupport,n as mountPanel,r as panelVersion}from"./chunks/widget-Dg818jEH.js";

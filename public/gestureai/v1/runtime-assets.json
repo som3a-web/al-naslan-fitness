@@ -1,0 +1,103 @@
+{
+  "version": "0.3.0",
+  "sdkVersion": "1.2.2",
+  "configuration": {
+    "schemaVersion": 1,
+    "defaultsComplete": true,
+    "exportAvailable": true,
+    "supportedDefaults": [
+      "dwellMs",
+      "scrollSpeed",
+      "cursorSize",
+      "cursorColor",
+      "contrast",
+      "launcherPosition",
+      "widgetColor",
+      "widgetLanguage"
+    ]
+  },
+  "assets": [
+    {
+      "path": "mediapipe/vision_wasm_internal.js",
+      "bytes": 334128,
+      "sha256": "f2b9c17131ea79716ec6bf07b117a087b2749a6f8a1e2f1f2e77a9382092db5b"
+    },
+    {
+      "path": "mediapipe/vision_wasm_internal.wasm",
+      "bytes": 14603354,
+      "sha256": "f5bd25147ac89d506074293ce2675969b10e827180db95a0d9689c2ed80764ab"
+    },
+    {
+      "path": "mediapipe/vision_wasm_module_internal.js",
+      "bytes": 334166,
+      "sha256": "72fba0ac8a4034ce9d63f68389df1dead52069409ea621688eedf97f01d4362f"
+    },
+    {
+      "path": "mediapipe/vision_wasm_module_internal.wasm",
+      "bytes": 14603372,
+      "sha256": "b8927a2eebfe80dd98a426a210a9e820c8215168c06f3bcf5d4d09080f623db5"
+    },
+    {
+      "path": "models/face_landmarker.task",
+      "bytes": 3758596,
+      "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+    },
+    {
+      "path": "models/aria/aria.glb",
+      "bytes": 5189324,
+      "sha256": "91a31ec14d46c1dd865500a9a608add57bf6cc0ef6c4e4f9e3857a40a84b30d8"
+    },
+    {
+      "path": "models/aria/manifest.json",
+      "bytes": 412,
+      "sha256": "5cb350b0da0128aad3147c5f4c3c32a3459dddae7c725bbad260780c82b28db4"
+    },
+    {
+      "path": "models/aria/LICENSE.md",
+      "bytes": 1066,
+      "sha256": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352"
+    },
+    {
+      "path": "models/aria/PROVENANCE.md",
+      "bytes": 2238,
+      "sha256": "6b167340d70997dc0a96ab86a689a163e7466640b5b072c45a1264227072fa4c"
+    },
+    {
+      "path": "controller.html",
+      "bytes": 1886,
+      "sha256": "55cf6bb043f58f9b6a501c72c903a09be05f5c5ece8ce1924169a52ecd6d0726"
+    },
+    {
+      "path": "controller.css",
+      "bytes": 534,
+      "sha256": "5aa56b5cd37caacd6a29b7204d6ed31aea6921ee0822c4d1b4ed91097acc3907"
+    },
+    {
+      "path": "controller.mjs",
+      "bytes": 13328,
+      "sha256": "291f44312ca6bbbef500085dac96780f2103ed0b0d9008d7bac97362bdc23e58"
+    },
+    {
+      "path": "local-test-submission.mjs",
+      "bytes": 7744,
+      "sha256": "273a4d3fa170278fd2d3ca4e90caad6c0bd3657fe6cbd30d2b4bd8408787a42c"
+    },
+    {
+      "path": "owner-auth.html",
+      "bytes": 4577,
+      "sha256": "3e5e551bee03f313f32a116d8c61c5d37601a16423088380f96e0fbf69cb8364"
+    },
+    {
+      "path": "controller-config.example.json",
+      "bytes": 107,
+      "sha256": "c7c4c2f6b35866e17502f2c86df8d91dc53a80149df72c51bc6b904b88da6ee9"
+    }
+  ],
+  "localWake": {
+    "available": false,
+    "mountPath": "/speech/",
+    "microphoneDefault": "off",
+    "wakeLanguage": "en",
+    "commercialNoticeReviewRequired": true
+  }
+}

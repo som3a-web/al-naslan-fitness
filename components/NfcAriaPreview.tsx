@@ -1,0 +1,106 @@
+"use client";
+
+import { useEffect } from "react";
+
+type PreviewApi = {
+  registerVoiceSite(site: unknown): void;
+  open(): Promise<unknown>;
+};
+
+/** Aria-only preview adapter. Mounting grants no microphone, camera, model,
+ * contact-editing or submission authority. Existing NFC handlers are untouched. */
+export function NfcAriaPreview() {
+  useEffect(() => {
+    let disposed = false;
+    let integration: { site: unknown; dispose(): void } | undefined;
+    let cleanupClearance = () => {};
+    const abort = new AbortController();
+    const root = document.getElementById("nfc-application-root");
+    if (!root) return;
+
+    function preserveContactAccess() {
+      const host = document.querySelector<HTMLElement>("gestureai-widget");
+      if (!host || !root) return () => {};
+      const previous = host.style.getPropertyValue("--gestureai-floating-bottom");
+      let frame = 0;
+      const measure = () => {
+        frame = 0;
+        const width = innerWidth <= 480 ? 148 : 196;
+        let bottom = 16;
+        for (const control of Array.from(root.querySelectorAll("a[href],button"))) {
+          const style = getComputedStyle(control), rect = control.getBoundingClientRect();
+          if (style.position !== "fixed" || style.display === "none" || style.visibility === "hidden" || rect.width <= 0 || rect.width > 196 || rect.height <= 0 || rect.height > 96 || rect.top < innerHeight / 2 || rect.right <= innerWidth - 16 - width || rect.left >= innerWidth - 16) continue;
+          bottom = Math.max(bottom, innerHeight - rect.top + 12);
+        }
+        host.style.setProperty("--gestureai-floating-bottom", `${Math.ceil(bottom)}px`);
+      };
+      const schedule = () => { if (!frame) frame = requestAnimationFrame(measure); };
+      const observer = new MutationObserver(schedule);
+      observer.observe(root, { subtree: true, childList: true });
+      addEventListener("resize", schedule);
+      measure();
+      return () => {
+        observer.disconnect(); removeEventListener("resize", schedule);
+        if (frame) cancelAnimationFrame(frame);
+        if (previous) host.style.setProperty("--gestureai-floating-bottom", previous);
+        else host.style.removeProperty("--gestureai-floating-bottom");
+      };
+    }
+
+    void (async () => {
+      const base = new URL("/gestureai/v1/", location.origin);
+      const sdk = await import(/* webpackIgnore: true */ new URL("widget-site.js", base).href);
+      const helper = await import(/* webpackIgnore: true */ new URL("install-aria.mjs", base).href);
+      const response = await fetch("/gestureai/source-capabilities.json", { signal: abort.signal, redirect: "error", cache: "no-store" });
+      if (!response.ok) throw Error("Source metadata unavailable");
+      const metadata = await response.json();
+      if (disposed || metadata.version !== 1 || metadata.grantsActionAuthority !== false || !Array.isArray(metadata.catalog)) return;
+      const installed = sdk.createWebsiteIntegration({
+        root, navigationAncestors: [root], textFields: true, reversibleControls: true,
+        personalData: () => false, personalPlanning: () => false,
+        discoverPublicContent: true,
+        sameOriginNavigation: { origin: location.origin, pathPrefix: "/" },
+        browserHistory: { publicHashSections: true, homePath: "/" },
+        planningTopics: helper.sourcePlanningTopics(root, metadata.catalog),
+      });
+      // Same boundary as the shared installer: a source hint cannot grant an
+      // action to a link absent from the current native DOM registry.
+      for (const target of installed.site.planningTopics?.keys() ?? []) {
+        if (target.matches("a") && !installed.site.entries.has(target))
+          installed.site.planningTopics.delete(target);
+      }
+      integration = installed;
+      let api = (window as unknown as { GestureAI?: PreviewApi }).GestureAI;
+      if (!api) {
+        await new Promise<void>((resolve, reject) => {
+          let script = document.querySelector<HTMLScriptElement>("script[data-nfc-aria-preview]");
+          const created = !script;
+          if (!script) {
+            script = document.createElement("script");
+            script.src = new URL("widget.js", base).href;
+            script.dataset.nfcAriaPreview = "1";
+            script.dataset.gestureaiAria = "1";
+            script.dataset.gestureaiAuth = "session";
+            script.dataset.gestureaiPresentation = "customer";
+            script.dataset.gestureaiFloatingAvatar = "1";
+            script.dataset.gestureaiArabic = "1";
+          }
+          script.addEventListener("load", () => resolve(), { once: true });
+          script.addEventListener("error", () => reject(Error("Aria assets unavailable")), { once: true });
+          if (created) document.body.append(script);
+        });
+        api = (window as unknown as { GestureAI?: PreviewApi }).GestureAI;
+      }
+      if (disposed || !api || !integration) return;
+      api.registerVoiceSite(integration.site);
+      await api.open();
+      if (!disposed) cleanupClearance = preserveContactAccess();
+      root.dataset.ariaInstallation = "preview-readonly";
+    })().catch(() => { if (!disposed) root.dataset.ariaInstallation = "unavailable"; });
+
+    const cleanup = () => { disposed = true; abort.abort(); cleanupClearance(); integration?.dispose(); };
+    addEventListener("pagehide", cleanup, { once: true });
+    return () => { removeEventListener("pagehide", cleanup); cleanup(); };
+  }, []);
+  return null;
+}
