@@ -1,0 +1,179 @@
+{
+  "version": "0.3.0",
+  "sdkVersion": "1.2.2",
+  "configuration": {
+    "schemaVersion": 1,
+    "defaultsComplete": true,
+    "exportAvailable": true,
+    "supportedDefaults": [
+      "dwellMs",
+      "scrollSpeed",
+      "cursorSize",
+      "cursorColor",
+      "contrast",
+      "launcherPosition",
+      "widgetColor",
+      "widgetLanguage"
+    ]
+  },
+  "assets": [
+    {
+      "path": "mediapipe/vision_wasm_internal.js",
+      "bytes": 334128,
+      "sha256": "f2b9c17131ea79716ec6bf07b117a087b2749a6f8a1e2f1f2e77a9382092db5b"
+    },
+    {
+      "path": "mediapipe/vision_wasm_internal.wasm",
+      "bytes": 14603354,
+      "sha256": "f5bd25147ac89d506074293ce2675969b10e827180db95a0d9689c2ed80764ab"
+    },
+    {
+      "path": "mediapipe/vision_wasm_module_internal.js",
+      "bytes": 334166,
+      "sha256": "72fba0ac8a4034ce9d63f68389df1dead52069409ea621688eedf97f01d4362f"
+    },
+    {
+      "path": "mediapipe/vision_wasm_module_internal.wasm",
+      "bytes": 14603372,
+      "sha256": "b8927a2eebfe80dd98a426a210a9e820c8215168c06f3bcf5d4d09080f623db5"
+    },
+    {
+      "path": "models/face_landmarker.task",
+      "bytes": 3758596,
+      "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+    },
+    {
+      "path": "models/aria/aria.glb",
+      "bytes": 5189324,
+      "sha256": "91a31ec14d46c1dd865500a9a608add57bf6cc0ef6c4e4f9e3857a40a84b30d8"
+    },
+    {
+      "path": "models/aria/manifest.json",
+      "bytes": 412,
+      "sha256": "5cb350b0da0128aad3147c5f4c3c32a3459dddae7c725bbad260780c82b28db4"
+    },
+    {
+      "path": "models/aria/LICENSE.md",
+      "bytes": 1066,
+      "sha256": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352"
+    },
+    {
+      "path": "models/aria/PROVENANCE.md",
+      "bytes": 2238,
+      "sha256": "6b167340d70997dc0a96ab86a689a163e7466640b5b072c45a1264227072fa4c"
+    },
+    {
+      "path": "speech/arabic/transformers.min.js",
+      "bytes": 888173,
+      "sha256": "aa5002b70e789798da263f5f99c62bd3e8fcd0c119258a493c40c180648365fa"
+    },
+    {
+      "path": "speech/arabic/ort-wasm-simd-threaded.jsep.mjs",
+      "bytes": 44484,
+      "sha256": "08fb86ec433c78bfb032c5d84a68b8e8e5a8d81268fa39e24314179a5767a5b9"
+    },
+    {
+      "path": "speech/arabic/ort-wasm-simd-threaded.jsep.wasm",
+      "bytes": 21596019,
+      "sha256": "c46655e8a94afc45338d4cb2b840475f88e5012d524509916e505079c00bfa39"
+    },
+    {
+      "path": "speech/arabic/TRANSFORMERS_LICENSE.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "speech/arabic/keyword-worker.js",
+      "bytes": 4500,
+      "sha256": "d3ede387e210832d4bc6444d1e7bd9c276551daf8ea2312f7217f065c9bb7440"
+    },
+    {
+      "path": "speech/arabic/Xenova/whisper-tiny/config.json",
+      "bytes": 2248,
+      "sha256": "2b2e4e519084e0ea028b19b153f95202735a971870d6844aa26e559edd292e94"
+    },
+    {
+      "path": "speech/arabic/Xenova/whisper-tiny/generation_config.json",
+      "bytes": 3716,
+      "sha256": "68ac791fcb4999461a313472125042934656240ba1cba7d1c2627fcbb19ac24c"
+    },
+    {
+      "path": "speech/arabic/Xenova/whisper-tiny/preprocessor_config.json",
+      "bytes": 339,
+      "sha256": "a6a76d28c93edb273669eb9e0b0636a2bddbb1272c3261e47b7ca6dfdbac1b8d"
+    },
+    {
+      "path": "speech/arabic/Xenova/whisper-tiny/tokenizer.json",
+      "bytes": 2480466,
+      "sha256": "27fc476bfe7f17299480be2273fc0608e4d5a99aba2ab5dec5374b4482d1a566"
+    },
+    {
+      "path": "speech/arabic/Xenova/whisper-tiny/tokenizer_config.json",
+      "bytes": 282683,
+      "sha256": "2a4c4281cf9f51ac6ccc406fdc711a087afe6530f671fa7b80953edc498275ce"
+    },
+    {
+      "path": "speech/arabic/Xenova/whisper-tiny/special_tokens_map.json",
+      "bytes": 2194,
+      "sha256": "e67ae3a0aaa99abcd9f187138e12db1f65c16a14761c50ef10eef2c174a7a691"
+    },
+    {
+      "path": "speech/arabic/Xenova/whisper-tiny/onnx/encoder_model_quantized.onnx",
+      "bytes": 10124910,
+      "sha256": "fd9d995b9dcb0520f0dbf6cf68651af639fc385f594d9d876e69ca2802dc438e"
+    },
+    {
+      "path": "speech/arabic/Xenova/whisper-tiny/onnx/decoder_model_merged_quantized.onnx",
+      "bytes": 30727765,
+      "sha256": "6c0c125986b007d2e3734bec84c18bda0152071b90b87fadac6d7764499927a0"
+    },
+    {
+      "path": "speech/arabic/manifest.json",
+      "bytes": 2252,
+      "sha256": "10f07ad30de9ae6141ea6a3afb77ae5439631f642307827a4cabbcfe1fb5816c"
+    },
+    {
+      "path": "controller.html",
+      "bytes": 1886,
+      "sha256": "55cf6bb043f58f9b6a501c72c903a09be05f5c5ece8ce1924169a52ecd6d0726"
+    },
+    {
+      "path": "controller.css",
+      "bytes": 534,
+      "sha256": "5aa56b5cd37caacd6a29b7204d6ed31aea6921ee0822c4d1b4ed91097acc3907"
+    },
+    {
+      "path": "controller.mjs",
+      "bytes": 13328,
+      "sha256": "291f44312ca6bbbef500085dac96780f2103ed0b0d9008d7bac97362bdc23e58"
+    },
+    {
+      "path": "local-test-submission.mjs",
+      "bytes": 7744,
+      "sha256": "273a4d3fa170278fd2d3ca4e90caad6c0bd3657fe6cbd30d2b4bd8408787a42c"
+    },
+    {
+      "path": "owner-auth.html",
+      "bytes": 4577,
+      "sha256": "3e5e551bee03f313f32a116d8c61c5d37601a16423088380f96e0fbf69cb8364"
+    },
+    {
+      "path": "controller-config.example.json",
+      "bytes": 107,
+      "sha256": "c7c4c2f6b35866e17502f2c86df8d91dc53a80149df72c51bc6b904b88da6ee9"
+    }
+  ],
+  "localWake": {
+    "available": false,
+    "mountPath": "/speech/",
+    "microphoneDefault": "off",
+    "wakeLanguage": "en",
+    "commercialNoticeReviewRequired": true,
+    "arabic": {
+      "available": true,
+      "mountPath": "/speech/arabic/",
+      "localOnly": true,
+      "acousticAcceptanceRequired": true
+    }
+  }
+}

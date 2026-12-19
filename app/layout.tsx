@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { JsonLd, OG_IMAGE, SITE_URL, gymJsonLd } from "@/lib/seo";
 import "./globals.css";
+import { NfcAriaPreview } from "@/components/NfcAriaPreview";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -46,9 +47,12 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const ariaPreview = process.env.VERCEL_ENV === "preview" &&
+    process.env.VERCEL_GIT_COMMIT_REF === "codex/aria-restricted-preview";
   return (
     <html lang="en" className="light" suppressHydrationWarning>
       <head>
+        {ariaPreview && <link rel="preload" href="/gestureai/v1/models/aria/aria.glb" as="fetch" crossOrigin="anonymous" />}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
@@ -58,7 +62,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <JsonLd data={gymJsonLd()} />
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          {ariaPreview ? <><div id="nfc-application-root" style={{ display: "contents" }}>{children}</div><NfcAriaPreview /></> : children}
+        </ThemeProvider>
       </body>
     </html>
   );
