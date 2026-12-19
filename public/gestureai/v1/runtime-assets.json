@@ -84,8 +84,8 @@
     },
     {
       "path": "speech/arabic/keyword-worker.js",
-      "bytes": 4123,
-      "sha256": "b1ac7f0de396f17676de303bedc64974ddc86fa8bfbeab799b6f83f6b9bb965b"
+      "bytes": 4500,
+      "sha256": "d3ede387e210832d4bc6444d1e7bd9c276551daf8ea2312f7217f065c9bb7440"
     },
     {
       "path": "speech/arabic/Xenova/whisper-tiny/config.json",
@@ -130,7 +130,7 @@
     {
       "path": "speech/arabic/manifest.json",
       "bytes": 2252,
-      "sha256": "748dcc6c375fb08619f45a1479b7171a9586dcbc0216816d5bc6f77e23a60a29"
+      "sha256": "10f07ad30de9ae6141ea6a3afb77ae5439631f642307827a4cabbcfe1fb5816c"
     },
     {
       "path": "controller.html",

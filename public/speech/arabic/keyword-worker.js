@@ -13,12 +13,12 @@ globalThis.fetch=async(input,options={})=>{
 globalThis.onmessage=async event=>{
  const data=event.data;
  if(data?.type==='prepare'){
-  try{manifest=data.manifest;const response=await fetch('/speech/arabic/transformers.min.js');const bytes=await response.arrayBuffer();const blob=URL.createObjectURL(new Blob([bytes],{type:'text/javascript'}));try{library=await import(blob);}finally{URL.revokeObjectURL(blob);}
+  try{globalThis.postMessage({type:'phase',phase:'runtime'});manifest=data.manifest;const response=await fetch('/speech/arabic/transformers.min.js');const bytes=await response.arrayBuffer();const blob=URL.createObjectURL(new Blob([bytes],{type:'text/javascript'}));try{library=await import(blob);}finally{URL.revokeObjectURL(blob);}
    library.env.allowRemoteModels=false;library.env.allowLocalModels=true;library.env.localModelPath='/speech/arabic/';library.env.useBrowserCache=false;
    library.env.backends.onnx.wasm.wasmPaths=new URL('/speech/arabic/',globalThis.location.origin).href;library.env.backends.onnx.wasm.numThreads=1;library.env.backends.onnx.wasm.proxy=false;
-   processor=await library.AutoProcessor.from_pretrained('Xenova/whisper-tiny');tokenizer=await library.AutoTokenizer.from_pretrained('Xenova/whisper-tiny');model=await library.WhisperForConditionalGeneration.from_pretrained('Xenova/whisper-tiny',{dtype:'q8',device:'wasm'});
-   const input=await processor(new Float32Array(8000));await model.generate({...input,language:'arabic',task:'transcribe',max_new_tokens:2});globalThis.postMessage({type:'ready',ready:true});
-  }catch(error){globalThis.postMessage({type:'ready',ready:false,error:String(error?.message??'Initialization failed').slice(0,256)});}return;
+   globalThis.postMessage({type:'phase',phase:'model'});processor=await library.AutoProcessor.from_pretrained('Xenova/whisper-tiny');tokenizer=await library.AutoTokenizer.from_pretrained('Xenova/whisper-tiny');model=await library.WhisperForConditionalGeneration.from_pretrained('Xenova/whisper-tiny',{dtype:'q8',device:'wasm'});
+   globalThis.postMessage({type:'phase',phase:'warmup'});const input=await processor(new Float32Array(8000));await model.generate({...input,language:'arabic',task:'transcribe',max_new_tokens:2});globalThis.postMessage({type:'ready',ready:true});
+  }catch(error){const message=String(error?.message??'');const failure=/version mismatch|unpinned/i.test(message)?'asset-version':/asset unavailable|fetch/i.test(message)?'asset-load':/wasm|webassembly|unsupported|compil|module/i.test(message)?'runtime-unavailable':'initialization-failed';globalThis.postMessage({type:'ready',ready:false,failure});}return;
  }
  if(data?.type!=='decode'||!model||busy||!(data.audio instanceof Float32Array)||data.audio.length>56000)return;
  busy=true;

@@ -1,14 +1,13 @@
 # Aria restricted preview installation
 
-Current private client: `b8c10f68`, retaining Head release `f3fd0a60` and
+Current private client: `0934ba27`, retaining Head release `f3fd0a60` and
 protected hosted API `5b9e13c1`. This update adds the optional pinned local Arabic
 wake decoder and preserves English local wake. Physical Arabic pronunciation and
 phone acceptance remain pending; no cloud inference is enabled. All voice writes
 still return `VOICE_DISABLED`. Production and the original NFC/N8N handlers are
 unchanged. Current Vercel preview authentication is enabled and must be preserved.
 The native tenant-introduction/onboarding successor is prepared separately; it is
-not an activated hosted voice session. The existing aggregate ledger cannot admit
-the proposed $10.46 test without a legitimate owner-resolved accounting decision.
+not an activated hosted voice session. An inert finance-only split of unused historical voice capacity can cover the proposed $10.46 test without increasing the ceiling, subject to exact owner approval. No ledger or allowance is booked. Arabic initialization cancellation and published membership answer freshness are corrected in this private client.
 
 This branch is prepared against production commit
 `f269438ae5008ca3536cf9f2be774388804b9675`. It is not a production activation.
