@@ -13,6 +13,10 @@ const nextConfig = {
       { source: "/personal-training", destination: "/personal-training-sharjah", permanent: true },
     ];
   },
+  // Existing local-wake asset path; retain all customer redirects/images.
+  async rewrites() {
+    return [{ source: "/speech/:path*", destination: "/gestureai/v1/speech/:path*" }];
+  },
   images: {
     remotePatterns: [
       {

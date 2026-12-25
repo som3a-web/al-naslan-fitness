@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { AriaInstaller } from "@/components/AriaInstaller";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { JsonLd, OG_IMAGE, SITE_URL, gymJsonLd } from "@/lib/seo";
 import "./globals.css";
@@ -58,7 +59,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <JsonLd data={gymJsonLd()} />
-        <ThemeProvider>{children}</ThemeProvider>
+        <div id="nfc-application-root">
+          <ThemeProvider>{children}</ThemeProvider>
+        </div>
+        <AriaInstaller enabled={false} contactEditingApproved={false} />
       </body>
     </html>
   );

@@ -1,0 +1,274 @@
+{
+  "version": "0.3.0",
+  "sdkVersion": "1.2.2",
+  "configuration": {
+    "schemaVersion": 1,
+    "defaultsComplete": true,
+    "exportAvailable": true,
+    "supportedDefaults": [
+      "dwellMs",
+      "scrollSpeed",
+      "cursorSize",
+      "cursorColor",
+      "contrast",
+      "launcherPosition",
+      "widgetColor",
+      "widgetLanguage"
+    ]
+  },
+  "assets": [
+    {
+      "path": "mediapipe/vision_wasm_internal.js",
+      "bytes": 334128,
+      "sha256": "f2b9c17131ea79716ec6bf07b117a087b2749a6f8a1e2f1f2e77a9382092db5b"
+    },
+    {
+      "path": "mediapipe/vision_wasm_internal.wasm",
+      "bytes": 14603354,
+      "sha256": "f5bd25147ac89d506074293ce2675969b10e827180db95a0d9689c2ed80764ab"
+    },
+    {
+      "path": "mediapipe/vision_wasm_module_internal.js",
+      "bytes": 334166,
+      "sha256": "72fba0ac8a4034ce9d63f68389df1dead52069409ea621688eedf97f01d4362f"
+    },
+    {
+      "path": "mediapipe/vision_wasm_module_internal.wasm",
+      "bytes": 14603372,
+      "sha256": "b8927a2eebfe80dd98a426a210a9e820c8215168c06f3bcf5d4d09080f623db5"
+    },
+    {
+      "path": "models/face_landmarker.task",
+      "bytes": 3758596,
+      "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+    },
+    {
+      "path": "models/aria/aria.glb",
+      "bytes": 5189324,
+      "sha256": "91a31ec14d46c1dd865500a9a608add57bf6cc0ef6c4e4f9e3857a40a84b30d8"
+    },
+    {
+      "path": "models/aria/manifest.json",
+      "bytes": 412,
+      "sha256": "5cb350b0da0128aad3147c5f4c3c32a3459dddae7c725bbad260780c82b28db4"
+    },
+    {
+      "path": "models/aria/LICENSE.md",
+      "bytes": 1066,
+      "sha256": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352"
+    },
+    {
+      "path": "models/aria/PROVENANCE.md",
+      "bytes": 2238,
+      "sha256": "6b167340d70997dc0a96ab86a689a163e7466640b5b072c45a1264227072fa4c"
+    },
+    {
+      "path": "speech/vosk.js",
+      "bytes": 5802635,
+      "sha256": "731c2199d7ad5ba728fefbc1180671fb88070b92c6420197b0746ff20165e6df"
+    },
+    {
+      "path": "speech/model.tar.gz",
+      "bytes": 41184862,
+      "sha256": "f0b24bb92a48ca575b6a96500d6b543f0f079c573dfe85bbe16001fc0404e1d8"
+    },
+    {
+      "path": "speech/capture-worklet.js",
+      "bytes": 1362,
+      "sha256": "249b0a8e91dcf2e0f5ef0b8e2aa2cedec212da26008c8e8066f5472ea219d2ec"
+    },
+    {
+      "path": "speech/arabic/transformers.min.js",
+      "bytes": 888173,
+      "sha256": "aa5002b70e789798da263f5f99c62bd3e8fcd0c119258a493c40c180648365fa"
+    },
+    {
+      "path": "speech/arabic/ort-wasm-simd-threaded.jsep.mjs",
+      "bytes": 44484,
+      "sha256": "08fb86ec433c78bfb032c5d84a68b8e8e5a8d81268fa39e24314179a5767a5b9"
+    },
+    {
+      "path": "speech/arabic/ort-wasm-simd-threaded.jsep.wasm",
+      "bytes": 21596019,
+      "sha256": "c46655e8a94afc45338d4cb2b840475f88e5012d524509916e505079c00bfa39"
+    },
+    {
+      "path": "speech/arabic/TRANSFORMERS_LICENSE.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "speech/arabic/keyword-worker.js",
+      "bytes": 5902,
+      "sha256": "416a34bd0e5a2e149d4c810d87333924475c9b7ec645724897a1dc113ea48bc2"
+    },
+    {
+      "path": "speech/arabic/Xenova/whisper-tiny/config.json",
+      "bytes": 2248,
+      "sha256": "2b2e4e519084e0ea028b19b153f95202735a971870d6844aa26e559edd292e94"
+    },
+    {
+      "path": "speech/arabic/Xenova/whisper-tiny/generation_config.json",
+      "bytes": 3716,
+      "sha256": "68ac791fcb4999461a313472125042934656240ba1cba7d1c2627fcbb19ac24c"
+    },
+    {
+      "path": "speech/arabic/Xenova/whisper-tiny/preprocessor_config.json",
+      "bytes": 339,
+      "sha256": "a6a76d28c93edb273669eb9e0b0636a2bddbb1272c3261e47b7ca6dfdbac1b8d"
+    },
+    {
+      "path": "speech/arabic/Xenova/whisper-tiny/tokenizer.json",
+      "bytes": 2480466,
+      "sha256": "27fc476bfe7f17299480be2273fc0608e4d5a99aba2ab5dec5374b4482d1a566"
+    },
+    {
+      "path": "speech/arabic/Xenova/whisper-tiny/tokenizer_config.json",
+      "bytes": 282683,
+      "sha256": "2a4c4281cf9f51ac6ccc406fdc711a087afe6530f671fa7b80953edc498275ce"
+    },
+    {
+      "path": "speech/arabic/Xenova/whisper-tiny/special_tokens_map.json",
+      "bytes": 2194,
+      "sha256": "e67ae3a0aaa99abcd9f187138e12db1f65c16a14761c50ef10eef2c174a7a691"
+    },
+    {
+      "path": "speech/arabic/Xenova/whisper-tiny/onnx/encoder_model_quantized.onnx",
+      "bytes": 10124910,
+      "sha256": "fd9d995b9dcb0520f0dbf6cf68651af639fc385f594d9d876e69ca2802dc438e"
+    },
+    {
+      "path": "speech/arabic/Xenova/whisper-tiny/onnx/decoder_model_merged_quantized.onnx",
+      "bytes": 30727765,
+      "sha256": "6c0c125986b007d2e3734bec84c18bda0152071b90b87fadac6d7764499927a0"
+    },
+    {
+      "path": "speech/arabic/manifest.json",
+      "bytes": 2252,
+      "sha256": "854a0bd41d85c7906add8cb927d588e6bef90c223b1495bc42a4bb0206cd185d"
+    },
+    {
+      "path": "speech/arabic-v2/transformers.min.js",
+      "bytes": 888173,
+      "sha256": "aa5002b70e789798da263f5f99c62bd3e8fcd0c119258a493c40c180648365fa"
+    },
+    {
+      "path": "speech/arabic-v2/ort-wasm-simd-threaded.jsep.mjs",
+      "bytes": 44484,
+      "sha256": "08fb86ec433c78bfb032c5d84a68b8e8e5a8d81268fa39e24314179a5767a5b9"
+    },
+    {
+      "path": "speech/arabic-v2/ort-wasm-simd-threaded.jsep.wasm",
+      "bytes": 21596019,
+      "sha256": "c46655e8a94afc45338d4cb2b840475f88e5012d524509916e505079c00bfa39"
+    },
+    {
+      "path": "speech/arabic-v2/TRANSFORMERS_LICENSE.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "speech/arabic-v2/keyword-worker.js",
+      "bytes": 5902,
+      "sha256": "416a34bd0e5a2e149d4c810d87333924475c9b7ec645724897a1dc113ea48bc2"
+    },
+    {
+      "path": "speech/arabic-v2/Xenova/whisper-base/config.json",
+      "bytes": 2248,
+      "sha256": "d1d347fdb422e6347c2f843a90d375aa67ea3f4b3e20d2c3075f9a9f6243685b"
+    },
+    {
+      "path": "speech/arabic-v2/Xenova/whisper-base/generation_config.json",
+      "bytes": 3776,
+      "sha256": "3bba359e33fdd6dc1c10f71846a477d339b0242f462f70ea1dd73274caa38d05"
+    },
+    {
+      "path": "speech/arabic-v2/Xenova/whisper-base/preprocessor_config.json",
+      "bytes": 339,
+      "sha256": "a6a76d28c93edb273669eb9e0b0636a2bddbb1272c3261e47b7ca6dfdbac1b8d"
+    },
+    {
+      "path": "speech/arabic-v2/Xenova/whisper-base/tokenizer.json",
+      "bytes": 2480466,
+      "sha256": "27fc476bfe7f17299480be2273fc0608e4d5a99aba2ab5dec5374b4482d1a566"
+    },
+    {
+      "path": "speech/arabic-v2/Xenova/whisper-base/tokenizer_config.json",
+      "bytes": 282683,
+      "sha256": "2a4c4281cf9f51ac6ccc406fdc711a087afe6530f671fa7b80953edc498275ce"
+    },
+    {
+      "path": "speech/arabic-v2/Xenova/whisper-base/special_tokens_map.json",
+      "bytes": 2194,
+      "sha256": "e67ae3a0aaa99abcd9f187138e12db1f65c16a14761c50ef10eef2c174a7a691"
+    },
+    {
+      "path": "speech/arabic-v2/Xenova/whisper-base/onnx/encoder_model_quantized.onnx",
+      "bytes": 23200850,
+      "sha256": "3e345e977b55620a37c0c2b2af0644e019afdfad562dcf71eb929bb7274285f9"
+    },
+    {
+      "path": "speech/arabic-v2/Xenova/whisper-base/onnx/decoder_model_merged_quantized.onnx",
+      "bytes": 53707539,
+      "sha256": "a6beb6baabb66f00b6a686d828c95ffca6146d51900cbad0266cad38f64cf861"
+    },
+    {
+      "path": "speech/arabic-v2/manifest.json",
+      "bytes": 2252,
+      "sha256": "115428d3dc22fe98bd8bdd28b61778caaf4b3aa9febc40e0a63cf31184cedb0e"
+    },
+    {
+      "path": "speech/aria-name/LICENSE.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "speech/aria-name/MODEL_README.md",
+      "bytes": 726,
+      "sha256": "74e42d37d63acd2366b042151d576fcc0c4917a41de339414a37f1e79f4e80e2"
+    },
+    {
+      "path": "speech/aria-name/kws.js",
+      "bytes": 10371,
+      "sha256": "4777ae0dfbac1f59ae52b70d8751cb497f299bca204affe999d16546ae3cdba8"
+    },
+    {
+      "path": "speech/aria-name/model.data",
+      "bytes": 13884876,
+      "sha256": "8137afcd27764c7be855da6fa9d5fcdee0e44985f1a686adba8b16c0fe84e17c"
+    },
+    {
+      "path": "speech/aria-name/name-worker.js",
+      "bytes": 3659,
+      "sha256": "3dff569d5bac5893321aa26e566bca72debd7b340c2fd34fd316d577a1ad9825"
+    },
+    {
+      "path": "speech/aria-name/runtime.js",
+      "bytes": 91135,
+      "sha256": "404daadc8554c5fd962b52302d14b62821b12e6498b33566daac198093f52a85"
+    },
+    {
+      "path": "speech/aria-name/runtime.wasm",
+      "bytes": 10609976,
+      "sha256": "69eabc3529eb0475b9e777689c4a8de5dfd483375a4287d8b2bf98825e2aebfc"
+    },
+    {
+      "path": "speech/aria-name/manifest.json",
+      "bytes": 1548,
+      "sha256": "400a770390922b3d4927e380823dbbd5e18e7f0cef4b618529de8b5fb0fe8446"
+    }
+  ],
+  "localWake": {
+    "available": true,
+    "mountPath": "/speech/",
+    "microphoneDefault": "off",
+    "wakeLanguage": "en",
+    "commercialNoticeReviewRequired": true,
+    "arabic": {
+      "available": true,
+      "mountPath": "/speech/arabic/",
+      "localOnly": true,
+      "acousticAcceptanceRequired": true
+    }
+  }
+}
