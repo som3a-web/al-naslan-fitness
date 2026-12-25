@@ -1,19 +1,24 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 type PreviewApi = {
   registerVoiceSite(site: unknown): void;
   open(): Promise<unknown>;
+  pause(): void;
 };
 
 /** Aria-only preview adapter. Mounting grants no microphone, camera, model,
  * contact-editing or submission authority. Existing NFC handlers are untouched. */
 export function NfcAriaPreview() {
+  const router = useRouter();
+  const [notice,setNotice]=useState('');
   useEffect(() => {
     let disposed = false;
     let integration: { site: unknown; dispose(): void } | undefined;
     let cleanupClearance = () => {};
+    let cleanupNavigation = () => {};
     const abort = new AbortController();
     const root = document.getElementById("nfc-application-root");
     if (!root) return;
@@ -84,7 +89,6 @@ export function NfcAriaPreview() {
             script.dataset.gestureaiPresentation = "customer";
             script.dataset.gestureaiFloatingAvatar = "1";
             script.dataset.gestureaiArabic = "1";
-            script.dataset.gestureaiLocalControlsOnly = "1";
           }
           script.addEventListener("load", () => resolve(), { once: true });
           script.addEventListener("error", () => reject(Error("Aria assets unavailable")), { once: true });
@@ -95,13 +99,27 @@ export function NfcAriaPreview() {
       if (disposed || !api || !integration) return;
       api.registerVoiceSite(integration.site);
       await api.open();
+      const navigate = (event: MouseEvent) => {
+        if(event.isTrusted||event.defaultPrevented)return;
+        const link=(event.target as Element|null)?.closest<HTMLAnchorElement>('a[href]');
+        if(!link||!root.contains(link)||!installed.site.entries.has(link)||link.hasAttribute('target')||link.hasAttribute('download')||link.hasAttribute('ping'))return;
+        const url=new URL(link.href,location.href);
+        if(url.origin!==location.origin||url.username||url.password||url.search||url.pathname===location.pathname)return;
+        event.preventDefault();
+        try{router.push(url.pathname+url.hash);}catch{api?.pause();}
+      };
+      root.addEventListener('click',navigate);
+      cleanupNavigation=()=>root.removeEventListener('click',navigate);
       if (!disposed) cleanupClearance = preserveContactAccess();
-      root.dataset.ariaInstallation = "preview-readonly";
+      root.dataset.ariaInstallation = "private-voice-prepared";
+      const readiness=await fetch('/api/voice/preview-readiness',{signal:abort.signal,cache:'no-store',redirect:'error'});
+      const state=readiness.ok?await readiness.json():null;
+      if(!disposed)setNotice(state?.prepared===true?(state.fundingApproved===true?'Private voice setup is ready. Continue through Aria’s consent controls.':'Private voice setup is prepared. The physical test needs owner approval.'):'Private voice admission is being prepared. No paid session has started.');
     })().catch(() => { if (!disposed) root.dataset.ariaInstallation = "unavailable"; });
 
-    const cleanup = () => { disposed = true; abort.abort(); cleanupClearance(); integration?.dispose(); };
+    const cleanup = () => { disposed = true; abort.abort(); cleanupClearance(); cleanupNavigation(); integration?.dispose(); };
     addEventListener("pagehide", cleanup, { once: true });
     return () => { removeEventListener("pagehide", cleanup); cleanup(); };
-  }, []);
-  return null;
+  }, [router]);
+  return notice?<output role="status" className="sr-only" data-gestureai-ignore="" data-aria-preview-readiness="">{notice}</output>:null;
 }
