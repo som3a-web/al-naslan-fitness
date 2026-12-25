@@ -29,3 +29,10 @@ test('production stays inactive and missing funded authority cannot enable a ses
  assert.equal((await relayAria(new Request('https://naslanfitnesscenter.com/api/voice/multi/status'),{VERCEL_ENV:'production'},noFetch)).status,503);
  assert.equal((await relayAria(new Request(origin+'/api/voice/multi/status'),{...env,ARIA_INSTALLATION_ENABLED:'owner-approved-private-preview'},noFetch)).status,503);
 });
+test('private legacy capability probe reuses verified readiness and remains disabled; failures grant no authority',async()=>{
+ const request=new Request(origin+'/api/voice/realtime/status');
+ const response=await relayAria(request,env,async(url)=>{assert.equal(url.pathname,'/private-preview/'+ariaInstallation.website+'/api/voice/preview-readiness');return Response.json({prepared:true,enabled:false,mode:'azure-multi'});});
+ assert.equal(response.status,200);assert.deepEqual(await response.json(),{version:1,enabled:false,provider:'azure-realtime',mock:false,speechReplyAllowed:false,maxSessions:0,reason:'PRIVATE_MULTI_SESSION_ONLY',providerCreated:false});
+ assert.equal((await relayAria(request,env,async()=>Response.json({prepared:false}))).status,503);
+ assert.equal((await relayAria(new Request(origin+'/api/voice/realtime/start',{method:'POST',headers:{origin},body:'{}'}),env,()=>{throw Error('Unexpected upstream');})).status,403);
+});

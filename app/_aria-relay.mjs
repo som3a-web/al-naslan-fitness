@@ -4,6 +4,7 @@ export async function relayAria(request,env,upstreamFetch=fetch) {
  const preparation=env.VERCEL_ENV==='preview'&&env.ARIA_INSTALLATION_ENABLED!=='owner-approved-private-preview'&&env.ARIA_INSTALLATION_ENABLED!=='owner-approved-live';
  const privateLive=env.VERCEL_ENV==='preview'&&env.ARIA_INSTALLATION_ENABLED==='owner-approved-private-preview';
  const privateMode=preparation||privateLive;
+ const legacyProbe=privateMode&&request.method==='GET'&&new URL(request.url).pathname==='/api/voice/realtime/status';
  if(!privateMode&&env.ARIA_INSTALLATION_ENABLED!=='owner-approved-live')return new Response('Aria is inactive',{status:503});
  const url=new URL(request.url);
  const backend=privateMode?ariaInstallation.backendOrigin:env.ARIA_BACKEND_ORIGIN;
@@ -16,7 +17,7 @@ export async function relayAria(request,env,upstreamFetch=fetch) {
  const api=url.pathname.startsWith('/api/voice/')||url.pathname.startsWith('/api/gestureai/visitor/')||url.pathname==='/api/gestureai/website-map';
  if(!api||!['GET','HEAD','POST','DELETE'].includes(request.method))return new Response(null,{status:404});
  if(preparation&&!['GET','HEAD'].includes(request.method))return Response.json({error:'PRIVATE_FINANCIAL_APPROVAL_REQUIRED',providerCreated:false,reservationCreated:false},{status:403});
- if(preparation&&!['/api/voice/preview-readiness','/api/voice/multi/status','/api/voice/server-actions/status','/api/gestureai/visitor/status','/api/gestureai/website-map'].includes(url.pathname))return new Response(null,{status:404});
+ if(preparation&&!legacyProbe&&!['/api/voice/preview-readiness','/api/voice/multi/status','/api/voice/server-actions/status','/api/gestureai/visitor/status','/api/gestureai/website-map'].includes(url.pathname))return new Response(null,{status:404});
  if(privateLive&&(!env.ARIA_PRIVATE_PREVIEW_RELAY_SECRET||!/^[a-f0-9]{64}$/.test(env.ARIA_PRIVATE_PREVIEW_RELAY_SECRET)))return Response.json({error:'PRIVATE_RELAY_AUTHORITY_REQUIRED'},{status:503});
  const headers=new Headers();
  for(const[k,v]of request.headers)if(['content-type','accept','accept-language','origin'].includes(k)||/^(x-gestureai-|x-aria-)/.test(k))headers.set(k,v);
@@ -27,7 +28,8 @@ export async function relayAria(request,env,upstreamFetch=fetch) {
  const ref=request.headers.get('referer');if(ref){try{const r=new URL(ref);if(r.origin===url.origin)headers.set('referer',r.origin+r.pathname);}catch{}}
  let body;if(!['GET','HEAD'].includes(request.method)){const reader=request.body?.getReader();const parts=[];let bytes=0;if(reader)for(;;){const{done,value}=await reader.read();if(done)break;bytes+=value.byteLength;if(bytes>262144){await reader.cancel();return new Response(null,{status:413});}parts.push(value);}body=new Uint8Array(bytes);let offset=0;for(const p of parts){body.set(p,offset);offset+=p.byteLength;}}
  const deadline=/\/audio-(send|receive|stream)$/.test(url.pathname)?150000:40000;
- try{const response=await upstreamFetch(new URL((privateMode?'/private-preview/':'/tenants/')+website+url.pathname+url.search,backend),{method:request.method,headers,body,redirect:'manual',signal:AbortSignal.any([request.signal,AbortSignal.timeout(deadline)])});
+ try{const response=await upstreamFetch(new URL((privateMode?'/private-preview/':'/tenants/')+website+(legacyProbe?'/api/voice/preview-readiness':url.pathname)+url.search,backend),{method:request.method,headers,body,redirect:'manual',signal:AbortSignal.any([request.signal,AbortSignal.timeout(deadline)])});
+ if(legacyProbe){const state=response.ok?await response.json():null;if(state?.prepared!==true)return new Response('Aria backend unavailable',{status:503});return Response.json({version:1,enabled:false,provider:'azure-realtime',mock:false,speechReplyAllowed:false,maxSessions:0,reason:'PRIVATE_MULTI_SESSION_ONLY',providerCreated:false},{headers:{'cache-control':'no-store'}});}
  const resultHeaders=new Headers({'cache-control':'no-store'});const type=response.headers.get('content-type');if(type)resultHeaders.set('content-type',type);
  for(const c of response.headers.getSetCookie())if(/^__Host-gestureai-visitor=/.test(c))resultHeaders.append('set-cookie',c);
  return new Response(response.body,{status:response.status,headers:resultHeaders});}catch{return new Response('Aria backend unavailable',{status:503});}
