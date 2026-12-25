@@ -4,11 +4,12 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/sections/Footer";
 import { BRAND } from "@/lib/data";
 
-export default function Welcome({
-  searchParams,
+export default async function Welcome({
+  searchParams: query,
 }: {
-  searchParams: { ref?: string; name?: string; goal?: string };
+  searchParams: Promise<{ ref?: string; name?: string; goal?: string }>;
 }) {
+  const searchParams = await query;
   const firstName = searchParams.name?.split(" ")[0] || "Champion";
   const ref = searchParams.ref || "NFC-JOIN";
   const goal = searchParams.goal || "General Fitness";

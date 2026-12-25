@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "model": "sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01",
+  "modelLicense": "Apache-2.0",
+  "runtimeSource": "yuiyide/sherpa-oon-kws",
+  "runtimeRevision": "6a6f3379ba6591bb17baf95537f278d1078d4d53",
+  "originalRuntimeHashes": {
+    "sherpa-onnx-wasm-kws-main.wasm": "69eabc3529eb0475b9e777689c4a8de5dfd483375a4287d8b2bf98825e2aebfc",
+    "sherpa-onnx-wasm-kws-main.js": "a01e1919c4be1f8a366b8b48724b9511a0fdb63af09de71f63232ced899abd24",
+    "sherpa-onnx-kws.js": "4777ae0dfbac1f59ae52b70d8751cb497f299bca204affe999d16546ae3cdba8"
+  },
+  "keywords": [
+    "Aria"
+  ],
+  "files": {
+    "runtime.js": {
+      "bytes": 91135,
+      "sha256": "404daadc8554c5fd962b52302d14b62821b12e6498b33566daac198093f52a85"
+    },
+    "runtime.wasm": {
+      "bytes": 10609976,
+      "sha256": "69eabc3529eb0475b9e777689c4a8de5dfd483375a4287d8b2bf98825e2aebfc"
+    },
+    "model.data": {
+      "bytes": 13884876,
+      "sha256": "8137afcd27764c7be855da6fa9d5fcdee0e44985f1a686adba8b16c0fe84e17c"
+    },
+    "kws.js": {
+      "bytes": 10371,
+      "sha256": "4777ae0dfbac1f59ae52b70d8751cb497f299bca204affe999d16546ae3cdba8"
+    },
+    "name-worker.js": {
+      "bytes": 3659,
+      "sha256": "3dff569d5bac5893321aa26e566bca72debd7b340c2fd34fd316d577a1ad9825"
+    },
+    "LICENSE.txt": {
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "MODEL_README.md": {
+      "bytes": 726,
+      "sha256": "74e42d37d63acd2366b042151d576fcc0c4917a41de339414a37f1e79f4e80e2"
+    }
+  }
+}

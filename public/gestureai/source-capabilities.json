@@ -1,0 +1,206 @@
+{
+  "version": 1,
+  "grantsActionAuthority": false,
+  "catalog": [
+    {
+      "path": "/",
+      "selector": "main",
+      "topics": [
+        "business",
+        "website"
+      ]
+    },
+    {
+      "path": "/",
+      "selector": "#cafe",
+      "topics": [
+        "cafe",
+        "naslan",
+        "refuel",
+        "where",
+        "you",
+        "train",
+        "full",
+        "menu",
+        "coffee",
+        "smoothies",
+        "fresh",
+        "juices"
+      ]
+    },
+    {
+      "path": "/",
+      "selector": "#facilities",
+      "topics": [
+        "facilities",
+        "world",
+        "class",
+        "everything",
+        "roof",
+        "gym",
+        "floor",
+        "swimming",
+        "pool",
+        "explore",
+        "spaces",
+        "that"
+      ]
+    },
+    {
+      "path": "/",
+      "selector": "#location",
+      "topics": [
+        "location",
+        "find",
+        "train",
+        "mawja",
+        "tower",
+        "taawun",
+        "street",
+        "khan",
+        "sharjah",
+        "easy",
+        "reach",
+        "corniche"
+      ]
+    },
+    {
+      "path": "/",
+      "selector": "#join",
+      "topics": [
+        "join",
+        "start",
+        "journey",
+        "today",
+        "you",
+        "apos"
+      ]
+    },
+    {
+      "path": "/",
+      "selector": "#membership",
+      "topics": [
+        "membership",
+        "pricing",
+        "choose",
+        "commitment",
+        "transparent",
+        "aed",
+        "price",
+        "list",
+        "everyone",
+        "questions",
+        "ask",
+        "team"
+      ]
+    },
+    {
+      "path": "/",
+      "selector": "#nutrition",
+      "topics": [
+        "nutrition",
+        "programs",
+        "fuel",
+        "results",
+        "goal",
+        "based",
+        "meal",
+        "guidance",
+        "connected",
+        "training",
+        "supported",
+        "healthy"
+      ]
+    },
+    {
+      "path": "/",
+      "selector": "#programs",
+      "topics": [
+        "programs",
+        "nfc",
+        "gym",
+        "every",
+        "goal",
+        "complete",
+        "experience",
+        "strength",
+        "fat",
+        "loss",
+        "swimming",
+        "kids"
+      ]
+    },
+    {
+      "path": "/",
+      "selector": "#swimming",
+      "topics": [
+        "swimming",
+        "kids",
+        "pool",
+        "every",
+        "age",
+        "adult",
+        "lap",
+        "sessions",
+        "learn",
+        "swim",
+        "private",
+        "coaching"
+      ]
+    },
+    {
+      "path": "/kids-programs-sharjah",
+      "selector": "main",
+      "topics": [
+        "prices",
+        "visit",
+        "nfc",
+        "questions",
+        "more"
+      ]
+    },
+    {
+      "path": "/ladies-gym-sharjah",
+      "selector": "main",
+      "topics": [
+        "prices",
+        "visit",
+        "nfc",
+        "questions",
+        "more"
+      ]
+    },
+    {
+      "path": "/personal-training-sharjah",
+      "selector": "main",
+      "topics": [
+        "prices",
+        "visit",
+        "nfc",
+        "questions",
+        "more"
+      ]
+    },
+    {
+      "path": "/swimming-pool-gym-sharjah",
+      "selector": "main",
+      "topics": [
+        "prices",
+        "visit",
+        "nfc",
+        "questions",
+        "more"
+      ]
+    },
+    {
+      "path": "/welcome",
+      "selector": "main",
+      "topics": [
+        "you",
+        "apos"
+      ]
+    }
+  ],
+  "customerSourceCommit": "f269438ae5008ca3536cf9f2be774388804b9675",
+  "nativePublished": false
+}

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { AriaInstaller } from "@/components/AriaInstaller";
+import { NfcAriaPreview } from "@/components/NfcAriaPreview";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { JsonLd, OG_IMAGE, SITE_URL, gymJsonLd } from "@/lib/seo";
 import "./globals.css";
@@ -62,7 +63,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div id="nfc-application-root">
           <ThemeProvider>{children}</ThemeProvider>
         </div>
-        <AriaInstaller enabled={false} contactEditingApproved={false} />
+        {process.env.VERCEL_ENV === "preview" ? (
+          <NfcAriaPreview />
+        ) : (
+          <AriaInstaller enabled={false} contactEditingApproved={false} />
+        )}
       </body>
     </html>
   );
