@@ -374,7 +374,7 @@ export function Facilities() {
             type="button"
             className="absolute inset-0 cursor-zoom-out"
             onClick={() => setLightbox(null)}
-            aria-label="Close photo gallery"
+            aria-label="Close photo gallery background"
             aria-expanded="true"
             aria-controls="facilities-gallery-dialog"
           />
