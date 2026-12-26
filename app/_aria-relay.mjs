@@ -31,6 +31,7 @@ export async function relayAria(request,env,upstreamFetch=fetch) {
  try{const response=await upstreamFetch(new URL((privateMode?'/private-preview/':'/tenants/')+website+(legacyProbe?'/api/voice/preview-readiness':url.pathname)+url.search,backend),{method:request.method,headers,body,redirect:'manual',signal:AbortSignal.any([request.signal,AbortSignal.timeout(deadline)])});
  if(legacyProbe){const state=response.ok?await response.json():null;if(state?.prepared!==true)return new Response('Aria backend unavailable',{status:503});return Response.json({version:1,enabled:false,provider:'azure-realtime',mock:false,speechReplyAllowed:false,maxSessions:0,reason:'PRIVATE_MULTI_SESSION_ONLY',providerCreated:false},{headers:{'cache-control':'no-store'}});}
  const resultHeaders=new Headers({'cache-control':'no-store'});const type=response.headers.get('content-type');if(type)resultHeaders.set('content-type',type);
+ const date=response.headers.get('date');if(date&&Number.isFinite(Date.parse(date)))resultHeaders.set('date',date);
  for(const c of response.headers.getSetCookie())if(/^__Host-gestureai-visitor=/.test(c))resultHeaders.append('set-cookie',c);
  return new Response(response.body,{status:response.status,headers:resultHeaders});}catch{return new Response('Aria backend unavailable',{status:503});}
 }

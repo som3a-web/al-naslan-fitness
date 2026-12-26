@@ -4,6 +4,12 @@ import { relayAria } from './_aria-relay.mjs';
 import { ariaInstallation } from './_aria-configuration.mjs';
 const origin='https://test-preview.vercel.app';
 const env={VERCEL_ENV:'preview',VERCEL_URL:new URL(origin).hostname,VERCEL_PROJECT_ID:ariaInstallation.projectId};
+test('native authorization clock survives the relay without reflecting a client clock',async()=>{
+ const upstreamDate='Sat, 26 Dec 2026 09:00:00 GMT';
+ const response=await relayAria(new Request(origin+'/api/voice/multi/authorize',{method:'POST',headers:{origin,date:'Sat, 26 Dec 2026 10:00:00 GMT'},body:'{}'}),{...env,ARIA_INSTALLATION_ENABLED:'owner-approved-private-preview',ARIA_PRIVATE_PREVIEW_RELAY_SECRET:'a'.repeat(64)},async(_url,options)=>{
+ assert.equal(options.headers.has('date'),false);return Response.json({expiresAt:Date.parse(upstreamDate)+30000},{headers:{date:upstreamDate}});
+ });assert.equal(response.headers.get('date'),upstreamDate);assert.equal(response.headers.get('cache-control'),'no-store');
+});
 test('preparation relay binds the unique project and origin; GET readiness reaches only the native private namespace',async()=>{
  let calls=0;
  const response=await relayAria(new Request(origin+'/api/voice/preview-readiness'),env,async(url,options)=>{
