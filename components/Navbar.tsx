@@ -66,6 +66,8 @@ export function Navbar() {
             <button
               onClick={() => setOpen((o) => !o)}
               aria-label="Menu"
+              aria-expanded={open}
+              aria-controls="primary-mobile-navigation"
               className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/5 lg:hidden"
             >
               {open ? <X size={18} /> : <Menu size={18} />}
@@ -73,8 +75,7 @@ export function Navbar() {
           </div>
         </nav>
 
-        {open && (
-          <div className="mt-2 grid gap-1 rounded-2xl glass-strong p-3 lg:hidden">
+          <div id="primary-mobile-navigation" hidden={!open} className={`${open ? "grid" : "hidden"} mt-2 gap-1 rounded-2xl glass-strong p-3 lg:hidden`}>
             {LINKS.map((l) => (
               <a
                 key={l.href}
@@ -91,7 +92,6 @@ export function Navbar() {
               </a>
             </div>
           </div>
-        )}
       </div>
     </header>
   );

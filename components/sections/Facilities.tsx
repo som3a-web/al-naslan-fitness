@@ -344,6 +344,9 @@ export function Facilities() {
                       onClick={() => openGallery(facility.name)}
                       className={cardClassName}
                       aria-label={`Open ${facility.name} gallery`}
+                      aria-haspopup="dialog"
+                      aria-expanded={lightbox?.facilityName === facility.name}
+                      aria-controls="facilities-gallery-dialog"
                     >
                       {cardContent}
                     </button>
@@ -363,6 +366,7 @@ export function Facilities() {
         <div
           className="fixed inset-0 z-[90] bg-ink-950/94 px-3 py-4 text-white backdrop-blur-xl sm:px-6 sm:py-6"
           role="dialog"
+          id="facilities-gallery-dialog"
           aria-modal="true"
           aria-label={`${lightbox.facilityName} photo gallery`}
         >
@@ -371,6 +375,8 @@ export function Facilities() {
             className="absolute inset-0 cursor-zoom-out"
             onClick={() => setLightbox(null)}
             aria-label="Close photo gallery"
+            aria-expanded="true"
+            aria-controls="facilities-gallery-dialog"
           />
 
           <div className="group/lightbox relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col">
@@ -388,6 +394,8 @@ export function Facilities() {
                 onClick={() => setLightbox(null)}
                 className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/15 bg-white/10 text-white transition hover:bg-white/18 focus:outline-none focus:ring-2 focus:ring-flame-300"
                 aria-label="Close photo gallery"
+                aria-expanded="true"
+                aria-controls="facilities-gallery-dialog"
               >
                 <X size={20} />
               </button>
@@ -401,6 +409,7 @@ export function Facilities() {
               <div key={`${lightbox.facilityName}-${lightbox.imageIndex}`} className="gallery-image-enter absolute inset-0">
                 <Image
                   src={selectedImage.src}
+                  id="facilities-gallery-photo"
                   alt={selectedImage.alt}
                   fill
                   sizes="100vw"
@@ -416,6 +425,7 @@ export function Facilities() {
                     onClick={showPreviousImage}
                     className="pointer-events-auto grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-black/45 text-white opacity-100 shadow-glass backdrop-blur transition hover:bg-black/65 focus:outline-none focus:ring-2 focus:ring-flame-300 sm:h-12 sm:w-12 sm:opacity-0 sm:group-hover/lightbox:opacity-100 sm:focus-visible:opacity-100"
                     aria-label="Show previous gallery photo"
+                    aria-controls="facilities-gallery-photo"
                   >
                     <ChevronLeft size={24} />
                   </button>
@@ -424,6 +434,7 @@ export function Facilities() {
                     onClick={showNextImage}
                     className="pointer-events-auto grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-black/45 text-white opacity-100 shadow-glass backdrop-blur transition hover:bg-black/65 focus:outline-none focus:ring-2 focus:ring-flame-300 sm:h-12 sm:w-12 sm:opacity-0 sm:group-hover/lightbox:opacity-100 sm:focus-visible:opacity-100"
                     aria-label="Show next gallery photo"
+                    aria-controls="facilities-gallery-photo"
                   >
                     <ChevronRight size={24} />
                   </button>
@@ -448,6 +459,8 @@ export function Facilities() {
                       }`}
                       aria-label={`Show ${image.label} photo`}
                       aria-current={isActive ? "true" : undefined}
+                      aria-controls="facilities-gallery-photo"
+                      aria-pressed={isActive}
                     >
                       <Image src={image.src} alt={image.alt} fill sizes="112px" className="object-cover" />
                     </button>
