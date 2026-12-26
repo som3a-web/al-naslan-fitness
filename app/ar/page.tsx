@@ -226,7 +226,7 @@ export default function ArabicHome() {
             </div>
             <div className="mt-8 flex flex-wrap gap-2 text-sm" lang="en" dir="ltr">
               {LANDING_PAGES.map((p) => (
-                <Link key={p.href} href={p.href} className="rounded-full border border-white/10 px-3.5 py-1.5 text-muted hover:text-flame-400">
+                <Link prefetch={process.env.VERCEL_ENV === "preview" ? false : undefined} key={p.href} href={p.href} className="rounded-full border border-white/10 px-3.5 py-1.5 text-muted hover:text-flame-400">
                   {p.label}
                 </Link>
               ))}

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import navigationResourceKey from "../app/nfc-navigation-key.json";
 
 type PreviewApi = {
   registerVoiceSite(site: unknown): void;
@@ -62,6 +63,7 @@ export function NfcAriaPreview() {
       if (disposed || metadata.version !== 1 || metadata.grantsActionAuthority !== false || !Array.isArray(metadata.catalog)) return;
       const installed = sdk.createWebsiteIntegration({
         root, textFields: true, reversibleControls: true,
+        navigationResourceKey, armNavigationResources: (attach: () => () => void) => attach(),
         personalData: () => false, personalPlanning: () => false,
         discoverPublicContent: true,
         sameOriginNavigation: { origin: location.origin, pathPrefix: "/" },

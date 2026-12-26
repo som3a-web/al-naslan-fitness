@@ -1,6 +1,7 @@
 'use client';
 import React,{useEffect,useState} from 'react';
 import {useRouter} from 'next/navigation';
+import navigationResourceKey from '../app/nfc-navigation-key.json';
 
 // Leave disabled until native publication, physical acceptance and launch approval.
 export function AriaInstaller({enabled=false,contactEditingApproved=false}) {
@@ -14,7 +15,7 @@ export function AriaInstaller({enabled=false,contactEditingApproved=false}) {
   const publicIndex=await sdk.loadPublicWebsiteIndex(new URL('/api/gestureai/website-map',location.href),{origin:location.origin,pathPrefix:'/'},abort.signal);
   if(disposed)return;
   const module=await import(/* webpackIgnore: true */ '/gestureai/install-aria.mjs');
-  const mounted=await module.installAria({root,assetBase:'/gestureai/v1/',pathPrefix:'/',publicIndex,publicIndexUrl:'/api/gestureai/website-map',contactPolicy:{ownerApproved:contactEditingApproved,purpose:'local-contact-edits'},clientNavigate:path=>router.push(path)});
+  const mounted=await module.installAria({root,assetBase:'/gestureai/v1/',pathPrefix:'/',publicIndex,publicIndexUrl:'/api/gestureai/website-map',contactPolicy:{ownerApproved:contactEditingApproved,purpose:'local-contact-edits'},navigationResourceKey,clientNavigate:path=>router.push(path)});
   if(disposed)mounted.dispose();else installation=mounted;
  }catch(error){if(!disposed&&!abort.signal.aborted)setNotice('Aria is temporarily unavailable. You can continue using this website.');}})();
  return()=>{disposed=true;abort.abort();installation?.dispose();};

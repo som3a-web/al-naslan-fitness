@@ -213,13 +213,13 @@ export function LandingPage({ content }: { content: LandingContent }) {
         <section className="section pb-28">
           <h2 className="text-sm font-bold uppercase tracking-wider text-flame-400">More at NFC</h2>
           <div className="mt-4 flex flex-wrap gap-3">
-            <Link href="/" className="btn-ghost text-sm">Al Naslan Fitness Center</Link>
+            <Link prefetch={process.env.VERCEL_ENV === "preview" ? false : undefined} href="/" className="btn-ghost text-sm">Al Naslan Fitness Center</Link>
             {related.map((p) => (
-              <Link key={p.href} href={p.href} className="btn-ghost text-sm">
+              <Link prefetch={process.env.VERCEL_ENV === "preview" ? false : undefined} key={p.href} href={p.href} className="btn-ghost text-sm">
                 {p.label} in Sharjah
               </Link>
             ))}
-            <Link href="/ar" className="btn-ghost text-sm">العربية</Link>
+            <Link prefetch={process.env.VERCEL_ENV === "preview" ? false : undefined} href="/ar" className="btn-ghost text-sm">العربية</Link>
           </div>
         </section>
       </main>

@@ -63,6 +63,7 @@ export async function installAria({
   expectedSource,
   publicIndexUrl,
   contactPolicy,
+  navigationResourceKey,
   clientNavigate,
 }) {
   if (
@@ -133,6 +134,7 @@ export async function installAria({
         : contactPolicy.ownerApproved === true,
     integration = sdk.createWebsiteIntegration({
       root,
+      ...(navigationResourceKey ? {navigationResourceKey, armNavigationResources: attach => attach()} : {}),
       navigationAncestors: [
         root.closest("[data-aria-demo-shell]") ?? root,
         root.ownerDocument.scrollingElement,
