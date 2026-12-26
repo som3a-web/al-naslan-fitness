@@ -6,27 +6,27 @@
     "isDynamicEntry": true
   },
   "../ui/src/aria/avatar-renderer.ts": {
-    "file": "chunks/avatar-renderer-v9d-5FqD.js",
+    "file": "chunks/avatar-renderer-eeqjYtw8.js",
     "name": "avatar-renderer",
     "src": "../ui/src/aria/avatar-renderer.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_dom-X35VAh5B.js"
+      "_dom-BJpkydfE.js"
     ]
   },
   "../ui/src/aria/brand/handsaside-wordmark-dark.webp": {
     "file": "assets/handsaside-wordmark-dark-D8J9BHWU.webp",
     "src": "../ui/src/aria/brand/handsaside-wordmark-dark.webp"
   },
-  "_dom-X35VAh5B.js": {
-    "file": "chunks/dom-X35VAh5B.js",
+  "_dom-BJpkydfE.js": {
+    "file": "chunks/dom-BJpkydfE.js",
     "name": "dom"
   },
-  "_widget-efrg_csB.js": {
-    "file": "chunks/widget-efrg_csB.js",
+  "_widget-Bq6ukZMc.js": {
+    "file": "chunks/widget-Bq6ukZMc.js",
     "name": "widget",
     "imports": [
-      "_dom-X35VAh5B.js"
+      "_dom-BJpkydfE.js"
     ],
     "dynamicImports": [
       "../../../../../Documents/GestureAI/node_modules/.pnpm/@mediapipe+tasks-vision@1.2_43a2cb08ea5e458420a7cf0533c6dd94/node_modules/@mediapipe/tasks-vision/vision_bundle.mjs"
@@ -41,8 +41,8 @@
     "src": "src/aria-widget.tsx",
     "isEntry": true,
     "imports": [
-      "_widget-efrg_csB.js",
-      "_dom-X35VAh5B.js",
+      "_widget-Bq6ukZMc.js",
+      "_dom-BJpkydfE.js",
       "src/voice-widget.tsx",
       "src/voice-widget.tsx"
     ],
@@ -56,7 +56,7 @@
     "src": "src/site-sdk.ts",
     "isEntry": true,
     "imports": [
-      "_dom-X35VAh5B.js"
+      "_dom-BJpkydfE.js"
     ]
   },
   "src/voice-widget.tsx": {
@@ -65,8 +65,8 @@
     "src": "src/voice-widget.tsx",
     "isEntry": true,
     "imports": [
-      "_widget-efrg_csB.js",
-      "_dom-X35VAh5B.js"
+      "_widget-Bq6ukZMc.js",
+      "_dom-BJpkydfE.js"
     ]
   },
   "src/widget.tsx": {
@@ -75,7 +75,7 @@
     "src": "src/widget.tsx",
     "isEntry": true,
     "imports": [
-      "_widget-efrg_csB.js"
+      "_widget-Bq6ukZMc.js"
     ]
   },
   "style.css": {
