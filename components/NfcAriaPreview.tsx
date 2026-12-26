@@ -61,7 +61,7 @@ export function NfcAriaPreview() {
       const metadata = await response.json();
       if (disposed || metadata.version !== 1 || metadata.grantsActionAuthority !== false || !Array.isArray(metadata.catalog)) return;
       const installed = sdk.createWebsiteIntegration({
-        root, navigationAncestors: [root], textFields: true, reversibleControls: true,
+        root, textFields: true, reversibleControls: true,
         personalData: () => false, personalPlanning: () => false,
         discoverPublicContent: true,
         sameOriginNavigation: { origin: location.origin, pathPrefix: "/" },
