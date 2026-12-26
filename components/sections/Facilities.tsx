@@ -460,7 +460,6 @@ export function Facilities() {
                       aria-label={`Show ${image.label} photo`}
                       aria-current={isActive ? "true" : undefined}
                       aria-controls="facilities-gallery-photo"
-                      aria-pressed={isActive}
                     >
                       <Image src={image.src} alt={image.alt} fill sizes="112px" className="object-cover" />
                     </button>
