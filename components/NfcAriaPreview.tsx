@@ -20,6 +20,7 @@ export function NfcAriaPreview() {
     let integration: { site: unknown; dispose(): void } | undefined;
     let cleanupClearance = () => {};
     let cleanupNavigation = () => {};
+    let cleanupPreparation = () => {};
     const abort = new AbortController();
     const root = document.getElementById("nfc-application-root");
     if (!root) return;
@@ -77,6 +78,14 @@ export function NfcAriaPreview() {
           installed.site.planningTopics.delete(target);
       }
       integration = installed;
+      try {
+        const preparation = await import(/* webpackIgnore: true */ new URL("/gestureai/route-preparation.mjs", location.origin).href);
+        if (disposed) return;
+        cleanupPreparation = preparation.preparePublicRoutes({
+          root, entries: () => installed.site.entries, catalog: metadata.catalog,
+          prefetch: (path: string) => router.prefetch(path),
+        });
+      } catch { /* Route preparation is optional; existing execution stays available. */ }
       let api = (window as unknown as { GestureAI?: PreviewApi }).GestureAI;
       if (!api) {
         await new Promise<void>((resolve, reject) => {
@@ -119,7 +128,7 @@ export function NfcAriaPreview() {
       if(!disposed)setNotice(state?.prepared===true?(state.fundingApproved===true?'Private voice setup is ready. Continue through Aria’s consent controls.':'Private voice setup is prepared. The physical test needs owner approval.'):'Private voice admission is being prepared. No paid session has started.');
     })().catch(() => { if (!disposed) root.dataset.ariaInstallation = "unavailable"; });
 
-    const cleanup = () => { disposed = true; abort.abort(); cleanupClearance(); cleanupNavigation(); integration?.dispose(); };
+    const cleanup = () => { disposed = true; abort.abort(); cleanupClearance(); cleanupNavigation(); cleanupPreparation(); integration?.dispose(); };
     addEventListener("pagehide", cleanup, { once: true });
     return () => { removeEventListener("pagehide", cleanup); cleanup(); };
   }, [router]);
