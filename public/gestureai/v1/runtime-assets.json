@@ -239,8 +239,8 @@
     },
     {
       "path": "speech/aria-name/name-worker.js",
-      "bytes": 3659,
-      "sha256": "3dff569d5bac5893321aa26e566bca72debd7b340c2fd34fd316d577a1ad9825"
+      "bytes": 3658,
+      "sha256": "e284b04a7292381f3692e71def9e9f8ab194c707af710db4692adb98fb3394c2"
     },
     {
       "path": "speech/aria-name/runtime.js",
@@ -255,7 +255,12 @@
     {
       "path": "speech/aria-name/manifest.json",
       "bytes": 1548,
-      "sha256": "400a770390922b3d4927e380823dbbd5e18e7f0cef4b618529de8b5fb0fe8446"
+      "sha256": "39020a8c6ab3635c7d3a5d06857175331c860dd91f274b78bbc4a55f89251b79"
+    },
+    {
+      "path": "speech/warmup.wav",
+      "bytes": 48526,
+      "sha256": "a6854ae69ce159039a42bb7120b8a11f71233eb4a76136719744a3bf84f0e6f6"
     }
   ],
   "localWake": {
