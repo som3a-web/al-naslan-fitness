@@ -1,1 +1,1 @@
-export{t as configurationSupport,n as mountPanel,r as panelVersion}from"./chunks/widget-MClTuVxj.js";
+export{t as configurationSupport,n as mountPanel,r as panelVersion}from"./chunks/widget-BQYN9hxk.js";

@@ -1,0 +1,43 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  font:
+    16px system-ui,
+    sans-serif;
+  color: #182230;
+  background: #f4f7fb;
+}
+body {
+  display: flex;
+  flex-direction: column;
+}
+header {
+  padding: 12px 20px;
+  border-bottom: 1px solid #cbd5e1;
+}
+h1 {
+  font-size: 20px;
+  margin: 0;
+}
+p {
+  margin: 6px 0;
+}
+iframe {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: white;
+}
+label {
+  display: block;
+}
+progress {
+  width: min(100%, 36rem);
+  height: 12px;
+}
+input {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+}
