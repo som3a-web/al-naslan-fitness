@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Cairo } from "next/font/google";
+import "./cairo.css";
 import { Check, Clock, MapPin, MessageCircle, Navigation } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { BRAND, PRICING } from "@/lib/data";
 import { JsonLd, LANDING_PAGES, OG_IMAGE, faqJsonLd } from "@/lib/seo";
 
-const cairo = Cairo({ subsets: ["arabic", "latin"], weight: ["400", "600", "700", "800"], display: "swap" });
 
 // Arabic wording for prices & hours follows the official NFC flyers
 const DURATIONS_AR: Record<string, string> = {
@@ -64,7 +63,7 @@ export const metadata: Metadata = {
 
 export default function ArabicHome() {
   return (
-    <div lang="ar" dir="rtl" className={cairo.className}>
+    <div lang="ar" dir="rtl" className="cairo-font">
       <JsonLd data={faqJsonLd(FAQS_AR)} />
 
       <header className="fixed inset-x-0 top-0 z-50 py-3">
