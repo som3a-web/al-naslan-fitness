@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "product": "b143041ad1bd8d1931ed842aed6affb2a5e10d34",
+  "product": "bb7e1b641572a6dc96f3f8b443a756e25a3e844d",
   "protectedCheckpoint": "a8a7a87f9879ebb91de93c342da02ea71078b88e",
   "frontendBaseline": "68b4867d5dcc70213cfab37541c9c510087a85a9",
   "mode": "protected-preview-unpaid-verification",
@@ -10,37 +10,12 @@
     {
       "path": "manifest.json",
       "bytes": 2493,
-      "sha256": "5ac9295ed3ba7e1b5eecbb2d141fcbe3e1a98d1d5626a24b2a37595d30463ad3"
+      "sha256": "58144292c28e45ad59fe2b01b4877f68c012c9060066ad25ca3770d8b32a7830"
     },
     {
-      "path": "widget-analytics.js",
-      "bytes": 6222,
-      "sha256": "f608277dd2a1cfe66417f96fdfb9897b00b4c234e2a7713d5edea90f03c6946f"
-    },
-    {
-      "path": "widget-aria-ui.js",
-      "bytes": 101924,
-      "sha256": "50c1e2f54e7369ec4a967848ddc04480ec5c2a618ff0c158e14b04c2f692be13"
-    },
-    {
-      "path": "widget-site.js",
-      "bytes": 13547,
-      "sha256": "e0fd34d13bb0125907b453918f03f72df07845f9a3b095fb644e47968865083c"
-    },
-    {
-      "path": "widget-ui.js",
-      "bytes": 101,
-      "sha256": "1e1ff76efb1243fb8108ba35393793ddcfedcabc43bccb69bbf4caf5d5f2c3ad"
-    },
-    {
-      "path": "widget-voice-ui.js",
-      "bytes": 5236,
-      "sha256": "f841ece3d618287622a618d8380c5455db5a9595a471d9d90516728210b8c485"
-    },
-    {
-      "path": "widget.css",
-      "bytes": 59715,
-      "sha256": "c3f059031e40096a00a5ce52d2692bd8f86f1d152a0646e3af9d0243ec29ce79"
+      "path": "runtime-assets.json",
+      "bytes": 9214,
+      "sha256": "8a51a24f79994085a9ab91a580803b20b1a8170a1188e8046e22561bfd81f03e"
     },
     {
       "path": "widget.js",
@@ -48,19 +23,34 @@
       "sha256": "83050ac18bf75e52e829de3f9e74eca92de1ab7a180d6dd72970d3fe9b8fb312"
     },
     {
-      "path": "assets/handsaside-wordmark-dark-D8J9BHWU.webp",
-      "bytes": 56844,
-      "sha256": "32d48091cd42c9eeae8f67a07b4864486c8a6d817b356308ba4fa6ee8bba5115"
+      "path": "widget.css",
+      "bytes": 59715,
+      "sha256": "c3f059031e40096a00a5ce52d2692bd8f86f1d152a0646e3af9d0243ec29ce79"
     },
     {
-      "path": "chunks/avatar-renderer-Dj3C06p8.js",
-      "bytes": 576162,
-      "sha256": "3775ac5b93f37aa9310147db7be75bed7196d29f2487d1fb00c6a3985d27ad61"
+      "path": "widget-site.js",
+      "bytes": 13547,
+      "sha256": "cbafd8e553c7c1649f253fb8e5bdce987bc7a2a127aa3ab42fdd85f61bdca1c4"
     },
     {
-      "path": "chunks/dom-DKXX7P99.js",
-      "bytes": 968555,
-      "sha256": "017f524ede7d7722aec7af855340c1fc637ee02210e99fa14f0523faec2ffc62"
+      "path": "widget-ui.js",
+      "bytes": 101,
+      "sha256": "09409a8dc3b937cde750e1d7a81e006cc6f23fb7d444e613b6f3900622826f32"
+    },
+    {
+      "path": "widget-voice-ui.js",
+      "bytes": 5236,
+      "sha256": "5685727aa663575e9eaf642895448c9988b121509338356e01b34f629b1ab5e0"
+    },
+    {
+      "path": "widget-aria-ui.js",
+      "bytes": 101924,
+      "sha256": "8cf75607cc5a479fc05dac9493a7af137ff6b55299ffdbe52f1de76dbe6b9f90"
+    },
+    {
+      "path": "widget-analytics.js",
+      "bytes": 6222,
+      "sha256": "f608277dd2a1cfe66417f96fdfb9897b00b4c234e2a7713d5edea90f03c6946f"
     },
     {
       "path": "chunks/vision_bundle-Dn-LL_qS.js",
@@ -68,9 +58,24 @@
       "sha256": "c98582dad59b669e515c085b2b9dafa785c060468372a8fb6056dacea28283a7"
     },
     {
-      "path": "chunks/widget-BcS0j6XB.js",
+      "path": "chunks/avatar-renderer-CNGoUetG.js",
+      "bytes": 576162,
+      "sha256": "cf1feccb91acde7b3ddbc010c9fedddd60d7a1d1f64fdb415265d7fb56c3d6dc"
+    },
+    {
+      "path": "assets/handsaside-wordmark-dark-D8J9BHWU.webp",
+      "bytes": 56844,
+      "sha256": "32d48091cd42c9eeae8f67a07b4864486c8a6d817b356308ba4fa6ee8bba5115"
+    },
+    {
+      "path": "chunks/dom-BUqpGSr9.js",
+      "bytes": 968555,
+      "sha256": "92b41d2a473d0b2b39101e48ae5ee7c9d9051518e1d2663763ac9e860faa64c2"
+    },
+    {
+      "path": "chunks/widget-MClTuVxj.js",
       "bytes": 307826,
-      "sha256": "5e375c1bb27b62444ba84ae909f9ec9c88802fb5558c4cc1351bc495427d302a"
+      "sha256": "e54d78a7d0180efb19ed0a4de7955c27930d552e0c4fe897ef5433882577ed7f"
     }
   ],
   "extraPublicFiles": [
@@ -79,5 +84,6 @@
       "bytes": 2548,
       "sha256": "16a09a63499bdc9dbbecbfb2f1fe408b9dd75eac1032bc9efecdbe498d62c81d"
     }
-  ]
+  ],
+  "rollbackProduct": "b143041ad1bd8d1931ed842aed6affb2a5e10d34"
 }
