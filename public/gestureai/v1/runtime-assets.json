@@ -78,6 +78,11 @@
       "sha256": "249b0a8e91dcf2e0f5ef0b8e2aa2cedec212da26008c8e8066f5472ea219d2ec"
     },
     {
+      "path": "speech/warmup.wav",
+      "bytes": 48526,
+      "sha256": "a6854ae69ce159039a42bb7120b8a11f71233eb4a76136719744a3bf84f0e6f6"
+    },
+    {
       "path": "speech/arabic/transformers.min.js",
       "bytes": 888173,
       "sha256": "aa5002b70e789798da263f5f99c62bd3e8fcd0c119258a493c40c180648365fa"
@@ -256,11 +261,6 @@
       "path": "speech/aria-name/manifest.json",
       "bytes": 1548,
       "sha256": "39020a8c6ab3635c7d3a5d06857175331c860dd91f274b78bbc4a55f89251b79"
-    },
-    {
-      "path": "speech/warmup.wav",
-      "bytes": 48526,
-      "sha256": "a6854ae69ce159039a42bb7120b8a11f71233eb4a76136719744a3bf84f0e6f6"
     }
   ],
   "localWake": {
