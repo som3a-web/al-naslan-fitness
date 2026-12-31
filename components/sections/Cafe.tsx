@@ -78,7 +78,7 @@ export function Cafe() {
       </Reveal>
 
       {/* Category filter */}
-      <Reveal className="mt-12">
+      <div className="mt-12">
         <div role="radiogroup" aria-label="Café menu categories" className="flex flex-wrap justify-center gap-2">
         {CAFE_FILTERS.map((f) => (
           <button
@@ -98,7 +98,7 @@ export function Cafe() {
           </button>
         ))}
         </div>
-      </Reveal>
+      </div>
 
       {/* Menu groups */}
       <div id="cafe-menu-items" role="region" aria-label="Café menu" className="mt-8 grid items-start gap-5 lg:grid-cols-2">
