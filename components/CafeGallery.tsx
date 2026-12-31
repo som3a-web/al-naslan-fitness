@@ -71,6 +71,9 @@ export function CafeGallery() {
             type="button"
             onClick={() => setIndex(i)}
             aria-label={`Open photo: ${shot.caption}`}
+            aria-haspopup="dialog"
+            aria-controls="cafe-photo-gallery"
+            aria-expanded={open}
             className={`group/shot relative overflow-hidden rounded-2xl border border-[color:var(--line)] bg-ink-950 shadow-glass transition focus:outline-none focus:ring-2 focus:ring-flame-400 ${
               shot.tall ? "row-span-2" : ""
             }`}
@@ -97,14 +100,17 @@ export function CafeGallery() {
         <div
           className="fixed inset-0 z-[90] bg-ink-950/95 px-3 py-4 text-white backdrop-blur-xl sm:px-6 sm:py-6"
           role="dialog"
+          id="cafe-photo-gallery"
           aria-modal="true"
-          aria-label="Naslan Café photo gallery"
+          aria-label={`${active.caption} photo gallery`}
         >
           <button
             type="button"
             className="absolute inset-0 cursor-zoom-out"
             onClick={() => setIndex(null)}
             aria-label="Close photo gallery"
+            aria-controls="cafe-photo-gallery"
+            aria-expanded="true"
           />
 
           <div className="group/lb relative z-10 mx-auto flex h-full w-full max-w-6xl flex-col">
@@ -122,6 +128,8 @@ export function CafeGallery() {
                 onClick={() => setIndex(null)}
                 className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/15 bg-white/10 transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-flame-300"
                 aria-label="Close photo gallery"
+                aria-controls="cafe-photo-gallery"
+                aria-expanded="true"
               >
                 <X size={20} />
               </button>
@@ -136,7 +144,7 @@ export function CafeGallery() {
               onTouchEnd={onTouchEnd}
             >
               <div key={active.src} className="gallery-image-enter absolute inset-0">
-                <Image src={active.src} alt={active.alt} fill sizes="100vw" className="object-contain" priority />
+                <Image id="cafe-gallery-photo" src={active.src} alt={active.alt} fill sizes="100vw" className="object-contain" priority />
               </div>
 
               <div className="pointer-events-none absolute inset-y-0 inset-x-0 flex items-center justify-between px-2 sm:px-5">
@@ -145,6 +153,7 @@ export function CafeGallery() {
                   onClick={() => move(-1)}
                   className="pointer-events-auto grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-black/50 text-white backdrop-blur transition hover:bg-black/70 focus:outline-none focus:ring-2 focus:ring-flame-300 sm:h-12 sm:w-12"
                   aria-label="Previous photo"
+                  aria-controls="cafe-gallery-photo"
                 >
                   <ChevronLeft size={24} />
                 </button>
@@ -153,6 +162,7 @@ export function CafeGallery() {
                   onClick={() => move(1)}
                   className="pointer-events-auto grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-black/50 text-white backdrop-blur transition hover:bg-black/70 focus:outline-none focus:ring-2 focus:ring-flame-300 sm:h-12 sm:w-12"
                   aria-label="Next photo"
+                  aria-controls="cafe-gallery-photo"
                 >
                   <ChevronRight size={24} />
                 </button>
@@ -172,6 +182,7 @@ export function CafeGallery() {
                   }`}
                   aria-label={`Show ${shot.caption}`}
                   aria-current={i === index ? "true" : undefined}
+                  aria-controls="cafe-gallery-photo"
                 >
                   <Image src={shot.src} alt={shot.alt} fill sizes="112px" className="object-cover" />
                 </button>

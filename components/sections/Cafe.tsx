@@ -78,12 +78,16 @@ export function Cafe() {
       </Reveal>
 
       {/* Category filter */}
-      <Reveal className="mt-12 flex flex-wrap justify-center gap-2">
+      <Reveal className="mt-12">
+        <div role="radiogroup" aria-label="Café menu categories" className="flex flex-wrap justify-center gap-2">
         {CAFE_FILTERS.map((f) => (
           <button
             key={f}
+            type="button"
+            role="radio"
             onClick={() => setFilter(f)}
-            aria-pressed={filter === f}
+            aria-checked={filter === f}
+            aria-controls="cafe-menu-items"
             className={`rounded-full px-4 py-2 text-sm font-bold transition ${
               filter === f
                 ? "bg-flame-gradient text-white shadow-flame"
@@ -93,10 +97,11 @@ export function Cafe() {
             {f}
           </button>
         ))}
+        </div>
       </Reveal>
 
       {/* Menu groups */}
-      <div className="mt-8 grid items-start gap-5 lg:grid-cols-2">
+      <div id="cafe-menu-items" role="region" aria-label="Café menu" className="mt-8 grid items-start gap-5 lg:grid-cols-2">
         {groups.map((group, i) => (
           <Reveal key={group.id} delay={i * 50}>
             <div className="card h-full">
