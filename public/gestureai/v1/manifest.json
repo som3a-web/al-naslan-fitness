@@ -6,27 +6,27 @@
     "isDynamicEntry": true
   },
   "../ui/src/aria/avatar-renderer.ts": {
-    "file": "chunks/avatar-renderer-rbK-zMQm.js",
+    "file": "chunks/avatar-renderer-BOixiipQ.js",
     "name": "avatar-renderer",
     "src": "../ui/src/aria/avatar-renderer.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_dom-Csri4-Yn.js"
+      "_dom-bdkTwzzb.js"
     ]
   },
   "../ui/src/aria/brand/handsaside-wordmark-dark.webp": {
     "file": "assets/handsaside-wordmark-dark-D8J9BHWU.webp",
     "src": "../ui/src/aria/brand/handsaside-wordmark-dark.webp"
   },
-  "_dom-Csri4-Yn.js": {
-    "file": "chunks/dom-Csri4-Yn.js",
+  "_dom-bdkTwzzb.js": {
+    "file": "chunks/dom-bdkTwzzb.js",
     "name": "dom"
   },
-  "_widget-BaNv27fJ.js": {
-    "file": "chunks/widget-BaNv27fJ.js",
+  "_widget-YnFjjAV9.js": {
+    "file": "chunks/widget-YnFjjAV9.js",
     "name": "widget",
     "imports": [
-      "_dom-Csri4-Yn.js"
+      "_dom-bdkTwzzb.js"
     ],
     "dynamicImports": [
       "../../../nfc-genuine-navigation-recovery-20261230/node_modules/.pnpm/@mediapipe+tasks-vision@1.2_43a2cb08ea5e458420a7cf0533c6dd94/node_modules/@mediapipe/tasks-vision/vision_bundle.mjs"
@@ -41,8 +41,8 @@
     "src": "src/aria-widget.tsx",
     "isEntry": true,
     "imports": [
-      "_widget-BaNv27fJ.js",
-      "_dom-Csri4-Yn.js",
+      "_widget-YnFjjAV9.js",
+      "_dom-bdkTwzzb.js",
       "src/voice-widget.tsx",
       "src/voice-widget.tsx"
     ],
@@ -56,7 +56,7 @@
     "src": "src/site-sdk.ts",
     "isEntry": true,
     "imports": [
-      "_dom-Csri4-Yn.js"
+      "_dom-bdkTwzzb.js"
     ]
   },
   "src/voice-widget.tsx": {
@@ -65,8 +65,8 @@
     "src": "src/voice-widget.tsx",
     "isEntry": true,
     "imports": [
-      "_widget-BaNv27fJ.js",
-      "_dom-Csri4-Yn.js"
+      "_widget-YnFjjAV9.js",
+      "_dom-bdkTwzzb.js"
     ]
   },
   "src/widget.tsx": {
@@ -75,7 +75,7 @@
     "src": "src/widget.tsx",
     "isEntry": true,
     "imports": [
-      "_widget-BaNv27fJ.js"
+      "_widget-YnFjjAV9.js"
     ]
   },
   "style.css": {
