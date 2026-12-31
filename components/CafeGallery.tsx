@@ -108,7 +108,7 @@ export function CafeGallery() {
             type="button"
             className="absolute inset-0 cursor-zoom-out"
             onClick={() => setIndex(null)}
-            aria-label="Close photo gallery"
+            aria-label="Close photo gallery backdrop"
             aria-controls="cafe-photo-gallery"
             aria-expanded="true"
           />
