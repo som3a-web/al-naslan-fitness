@@ -73,9 +73,9 @@ export function Cafe() {
       </Reveal>
 
       {/* Photo catalogue */}
-      <Reveal className="mt-10">
+      <div className="mt-10">
         <CafeGallery />
-      </Reveal>
+      </div>
 
       {/* Category filter */}
       <div className="mt-12">
