@@ -62,6 +62,8 @@ export function NfcAriaPreview() {
       if (!response.ok) throw Error("Source metadata unavailable");
       const metadata = await response.json();
       if (disposed || metadata.version !== 1 || metadata.grantsActionAuthority !== false || !Array.isArray(metadata.catalog)) return;
+      // Use the same complete, bounded owner index as the commercial installer.
+      // Loading protected metadata grants neither voice nor website authority.
       const installed = sdk.createWebsiteIntegration({
         root, textFields: true, reversibleControls: true,
         navigationResourceKey, armNavigationResources: (attach: () => () => void) => attach(),
@@ -70,6 +72,14 @@ export function NfcAriaPreview() {
         sameOriginNavigation: { origin: location.origin, pathPrefix: "/" },
         browserHistory: { publicHashSections: true, homePath: "/" },
         planningTopics: helper.sourcePlanningTopics(root, metadata.catalog),
+        // Native visitor consent is required by the unchanged map endpoint.
+        // The widget stays available first; its current permission restores
+        // prepare this index before wake, and action discovery awaits it.
+        publicIndexSource: (signal: AbortSignal) => sdk.loadPublicWebsiteIndex(
+          new URL('/api/gestureai/website-map', location.href),
+          { origin: location.origin, pathPrefix: '/' }, signal, () => {},
+          { credentials: 'same-origin' },
+        ),
       });
       // Same boundary as the shared installer: a source hint cannot grant an
       // action to a link absent from the current native DOM registry.

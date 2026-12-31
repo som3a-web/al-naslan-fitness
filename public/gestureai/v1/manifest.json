@@ -1,35 +1,35 @@
 {
-  "../../node_modules/.pnpm/@mediapipe+tasks-vision@1.2_43a2cb08ea5e458420a7cf0533c6dd94/node_modules/@mediapipe/tasks-vision/vision_bundle.mjs": {
+  "../../../nfc-genuine-navigation-recovery-20261230/node_modules/.pnpm/@mediapipe+tasks-vision@1.2_43a2cb08ea5e458420a7cf0533c6dd94/node_modules/@mediapipe/tasks-vision/vision_bundle.mjs": {
     "file": "chunks/vision_bundle-Dn-LL_qS.js",
     "name": "vision_bundle",
-    "src": "../../node_modules/.pnpm/@mediapipe+tasks-vision@1.2_43a2cb08ea5e458420a7cf0533c6dd94/node_modules/@mediapipe/tasks-vision/vision_bundle.mjs",
+    "src": "../../../nfc-genuine-navigation-recovery-20261230/node_modules/.pnpm/@mediapipe+tasks-vision@1.2_43a2cb08ea5e458420a7cf0533c6dd94/node_modules/@mediapipe/tasks-vision/vision_bundle.mjs",
     "isDynamicEntry": true
   },
   "../ui/src/aria/avatar-renderer.ts": {
-    "file": "chunks/avatar-renderer-CtBxlqFn.js",
+    "file": "chunks/avatar-renderer-rbK-zMQm.js",
     "name": "avatar-renderer",
     "src": "../ui/src/aria/avatar-renderer.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_dom-CzeQZA6z.js"
+      "_dom-Csri4-Yn.js"
     ]
   },
   "../ui/src/aria/brand/handsaside-wordmark-dark.webp": {
     "file": "assets/handsaside-wordmark-dark-D8J9BHWU.webp",
     "src": "../ui/src/aria/brand/handsaside-wordmark-dark.webp"
   },
-  "_dom-CzeQZA6z.js": {
-    "file": "chunks/dom-CzeQZA6z.js",
+  "_dom-Csri4-Yn.js": {
+    "file": "chunks/dom-Csri4-Yn.js",
     "name": "dom"
   },
-  "_widget-Dn2uECEJ.js": {
-    "file": "chunks/widget-Dn2uECEJ.js",
+  "_widget-BaNv27fJ.js": {
+    "file": "chunks/widget-BaNv27fJ.js",
     "name": "widget",
     "imports": [
-      "_dom-CzeQZA6z.js"
+      "_dom-Csri4-Yn.js"
     ],
     "dynamicImports": [
-      "../../node_modules/.pnpm/@mediapipe+tasks-vision@1.2_43a2cb08ea5e458420a7cf0533c6dd94/node_modules/@mediapipe/tasks-vision/vision_bundle.mjs"
+      "../../../nfc-genuine-navigation-recovery-20261230/node_modules/.pnpm/@mediapipe+tasks-vision@1.2_43a2cb08ea5e458420a7cf0533c6dd94/node_modules/@mediapipe/tasks-vision/vision_bundle.mjs"
     ],
     "assets": [
       "assets/handsaside-wordmark-dark-D8J9BHWU.webp"
@@ -41,8 +41,8 @@
     "src": "src/aria-widget.tsx",
     "isEntry": true,
     "imports": [
-      "_widget-Dn2uECEJ.js",
-      "_dom-CzeQZA6z.js",
+      "_widget-BaNv27fJ.js",
+      "_dom-Csri4-Yn.js",
       "src/voice-widget.tsx",
       "src/voice-widget.tsx"
     ],
@@ -56,7 +56,7 @@
     "src": "src/site-sdk.ts",
     "isEntry": true,
     "imports": [
-      "_dom-CzeQZA6z.js"
+      "_dom-Csri4-Yn.js"
     ]
   },
   "src/voice-widget.tsx": {
@@ -65,8 +65,8 @@
     "src": "src/voice-widget.tsx",
     "isEntry": true,
     "imports": [
-      "_widget-Dn2uECEJ.js",
-      "_dom-CzeQZA6z.js"
+      "_widget-BaNv27fJ.js",
+      "_dom-Csri4-Yn.js"
     ]
   },
   "src/widget.tsx": {
@@ -75,7 +75,7 @@
     "src": "src/widget.tsx",
     "isEntry": true,
     "imports": [
-      "_widget-Dn2uECEJ.js"
+      "_widget-BaNv27fJ.js"
     ]
   },
   "style.css": {
