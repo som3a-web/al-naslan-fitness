@@ -6,27 +6,27 @@
     "isDynamicEntry": true
   },
   "../ui/src/aria/avatar-renderer.ts": {
-    "file": "chunks/avatar-renderer-Bf8kV7P0.js",
+    "file": "chunks/avatar-renderer-odKxnbU5.js",
     "name": "avatar-renderer",
     "src": "../ui/src/aria/avatar-renderer.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_dom-Iy7ZXZVT.js"
+      "_dom-YOwNkYS4.js"
     ]
   },
   "../ui/src/aria/brand/handsaside-wordmark-dark.webp": {
     "file": "assets/handsaside-wordmark-dark-D8J9BHWU.webp",
     "src": "../ui/src/aria/brand/handsaside-wordmark-dark.webp"
   },
-  "_dom-Iy7ZXZVT.js": {
-    "file": "chunks/dom-Iy7ZXZVT.js",
+  "_dom-YOwNkYS4.js": {
+    "file": "chunks/dom-YOwNkYS4.js",
     "name": "dom"
   },
-  "_widget-BZnqfGW4.js": {
-    "file": "chunks/widget-BZnqfGW4.js",
+  "_widget-BS9RDzDK.js": {
+    "file": "chunks/widget-BS9RDzDK.js",
     "name": "widget",
     "imports": [
-      "_dom-Iy7ZXZVT.js"
+      "_dom-YOwNkYS4.js"
     ],
     "dynamicImports": [
       "../../node_modules/.pnpm/@mediapipe+tasks-vision@1.2_43a2cb08ea5e458420a7cf0533c6dd94/node_modules/@mediapipe/tasks-vision/vision_bundle.mjs"
@@ -41,8 +41,8 @@
     "src": "src/aria-widget.tsx",
     "isEntry": true,
     "imports": [
-      "_widget-BZnqfGW4.js",
-      "_dom-Iy7ZXZVT.js",
+      "_widget-BS9RDzDK.js",
+      "_dom-YOwNkYS4.js",
       "src/voice-widget.tsx",
       "src/voice-widget.tsx"
     ],
@@ -56,7 +56,7 @@
     "src": "src/site-sdk.ts",
     "isEntry": true,
     "imports": [
-      "_dom-Iy7ZXZVT.js"
+      "_dom-YOwNkYS4.js"
     ]
   },
   "src/voice-widget.tsx": {
@@ -65,8 +65,8 @@
     "src": "src/voice-widget.tsx",
     "isEntry": true,
     "imports": [
-      "_widget-BZnqfGW4.js",
-      "_dom-Iy7ZXZVT.js"
+      "_widget-BS9RDzDK.js",
+      "_dom-YOwNkYS4.js"
     ]
   },
   "src/widget.tsx": {
@@ -75,7 +75,7 @@
     "src": "src/widget.tsx",
     "isEntry": true,
     "imports": [
-      "_widget-BZnqfGW4.js"
+      "_widget-BS9RDzDK.js"
     ]
   },
   "style.css": {
